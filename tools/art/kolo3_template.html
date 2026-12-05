@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archeologie – 3. kolo: úlomky, achievementy, galerie</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#1d2330;color:#e8e2d4;font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:22px 24px 60px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:17px;margin:30px 0 8px;color:#f3e2b8;border-top:1px solid #333c52;padding-top:14px;display:flex;gap:10px;align-items:center}
+h2 small{color:#9aa3b5;font-weight:400;font-size:13px}
+h2 small.ok{color:#7fcf8a}
+.sub{color:#9aa3b5;margin:0 0 6px}
+img{image-rendering:pixelated;display:block}
+b.k{background:#141922;border-radius:4px;padding:0 7px;color:#f2c94c}
+.was{display:flex;gap:6px;align-items:center;color:#77819a;font-size:12px;margin:0 0 10px;flex-wrap:wrap}
+.was img{width:48px;height:48px}
+.was img.bad{outline:2px dashed #e06c5a;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.card{background:#2a3142;border:2px solid transparent;border-radius:8px;padding:9px 10px 10px;cursor:pointer;user-select:none;flex:1 1 300px;max-width:400px}
+.card.wide{max-width:none;flex:1 1 100%}
+.card.gal{max-width:none;flex:1 1 360px}
+.card:hover{border-color:#4a5677}
+.card.on{border-color:#f2c94c;background:#3a4257}
+.card .lbl{font-weight:600;margin-bottom:2px;display:flex;gap:7px;align-items:center}
+.card .how{color:#9aa3b5;font-size:12px;margin-bottom:8px}
+.card.no{flex:0 0 64px;display:flex;align-items:center;justify-content:center;color:#77819a;font-size:26px}
+.card.no.on{border-color:#e06c5a;color:#e06c5a;background:#3a2c30}
+.pair{display:flex;gap:18px;justify-content:center;background:#8792a3;border-radius:6px;padding:8px;margin-bottom:8px}
+.pair div{text-align:center;font-size:11px;color:#1d2330;font-weight:600}
+.pair img{width:96px;height:96px}
+.slots{display:flex;gap:3px;justify-content:center}
+.slot{width:54px;height:54px;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;display:flex;align-items:center;justify-content:center}
+.slot img{width:48px;height:48px}
+.tree{position:relative;overflow:auto;border-radius:6px;image-rendering:pixelated;background-size:64px 64px;padding:0}
+.tree .inner{position:relative}
+.tree svg{position:absolute;left:0;top:0}
+.node{position:absolute;width:52px;height:52px;background-size:100% 100%}
+.node img{position:absolute;left:10px;top:10px;width:32px;height:32px}
+.node span{position:absolute;left:-28px;top:54px;width:108px;font-size:11px;line-height:1.2;color:#fff;text-align:center;background:rgba(16,12,8,.78);border-radius:4px;padding:2px 3px}
+.node span i{display:block;font-style:normal;color:#d8d0b0;font-size:10px}
+.gal img{width:100%;height:auto;image-rendering:auto;border-radius:4px}
+#pick{position:sticky;bottom:0;margin-top:26px;background:#141922;border:1px solid #3a4560;border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#pick code{flex:1 1 380px;background:#2a3142;padding:5px 9px;border-radius:4px;color:#f2c94c;font:12px/1.5 Consolas,monospace;user-select:all}
+#pick input{flex:1 1 220px;background:#2a3142;border:1px solid #3a4560;border-radius:5px;color:#e8e2d4;padding:5px 9px;font:inherit}
+button{background:#3a4560;color:#fff;border:0;border-radius:5px;padding:5px 11px;cursor:pointer;font:inherit}
+button:hover{background:#4a5677}
+#count{color:#9aa3b5;white-space:nowrap}
+</style></head><body><main>
+<h1>Archeologie – 3. kolo</h1>
+<p class="sub">Ke každé skupině vyber jednu kartu, <b>✗</b> = zkusit jinak. Kód dole mi pošli.</p>
+<div id="app"></div>
+<div id="pick"><span id="count"></span><code id="pickTxt"></code>
+<input id="note" placeholder="poznámka (nepovinné)"><button id="copy">Zkopírovat</button><button id="clear">Vymazat</button></div>
+</main>
+<script>
+const D=/*DATA*/;
+const SITES=["desert","ocean","trail","nether","end"];
+const GROUPS=[
+ {id:"frag",name:"Úlomky z oceánu a stezky",code:"ulomky",was:()=>`teď (oceán a stezka skoro stejné):${SITES.map(s=>`<img class="${s==="ocean"||s==="trail"?"bad":""}" src="${D.frag.now[s]}">`).join("")}`,cards:[
+  {k:"P",t:"Mokrý a suchý",h:"Stejný blok, jiný stav: oceánský je promočený do modrozelena a leskne se, stezkový je vyprahlý a zaprášený hlínou."},
+  {k:"Q",t:"Porost",h:"Na oceánském roste chaluha a kousek korálu, na stezkovém tráva a visí z něj kořínky."},
+  {k:"R",t:"Kus zdiva",h:"Úlomek nese kus zříceniny: oceánský mechové kamenné cihly, stezkový terakotu."}]},
+ {id:"adv",name:"Achievementy",code:"achievementy",wide:true,cards:[
+  {k:"A",t:"Cesta archeologa – vlastní záložka",h:"12 úspěchů ve vlastní záložce: štětce a poklady, dílna a skládání artefaktů až po všech 10, a netheritový štětec k nalezištím v Netheru a Endu."},
+  {k:"B",t:"Pár úspěchů do vanilla Dobrodružství",h:"Jen 4 úspěchy navázané na vanilla „Úcta k pozůstatkům“, žádná nová záložka."},
+  {k:"C",t:"Sbírka – vlastní záložka po nalezištích",h:"Pět větví, jedna za každé naleziště: úlomek → slabý → silný artefakt. Na konci výzva Muzeum za všech 10."}]},
+ {id:"gal",name:"Galerie na Modrinthu – styl obrázků",code:"galerie",cards:[
+  {k:"S",t:"Katalog",h:"Přehledné tabule na tmavém pískovci: artefakty, štětce, úlomky a naleziště s popisky písmem Minecraftu."},
+  {k:"T",t:"Diorama",h:"Malé izometrické scény z bloků: naleziště, dílna a artefakty vznášející se nad ním."},
+  {k:"U",t:"Jako ve hře",h:"Obrazovka dílny a popisky předmětů přesně jako ve hře, na rozmazaném pozadí."}]}];
+const KEY="meow-archeologie-kolo-3";
+let S={},NOTE="";
+try{const s=JSON.parse(localStorage.getItem(KEY))||{};S=s.pick||{};NOTE=s.note||""}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({pick:S,note:NOTE}))}catch(e){}};
+function tree(key){
+ const t=D.trees[key],CW=136,RH=118,P=14;let maxC=0,maxR=0;
+ for(const id in t.pos){maxC=Math.max(maxC,t.pos[id][0]);maxR=Math.max(maxR,t.pos[id][1])}
+ const w=(maxC+1)*CW+P*2+40,h=(maxR+1)*RH+P*2,xy=id=>[P+30+t.pos[id][0]*CW,P+t.pos[id][1]*RH];
+ let lines="",nodes="";
+ for(const [id,parent,icon,frame,cz,en,how] of t.nodes){
+  const [x,y]=xy(id);
+  if(parent){const [px,py]=xy(parent),mx=px+52+(x-px-52)/2;
+   const d=`M${px+52} ${py+26} H${mx} V${y+26} H${x}`;
+   lines+=`<path d="${d}" stroke="#000" stroke-width="6" fill="none"/><path d="${d}" stroke="#fff" stroke-width="2" fill="none"/>`}
+  nodes+=`<div class="node" style="left:${x}px;top:${y}px;background-image:url(${D.frames[frame]})" title="${how}"><img src="${t.icons[icon]}"><span>${cz}<i>${how}</i></span></div>`;
+ }
+ return `<div class="tree" style="background-image:url(${t.bg})"><div class="inner" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}">${lines}</svg>${nodes}</div></div>`;
+}
+function body(g,c){
+ if(g.id==="frag"){const f=D.frag[c.k];return `<div class="pair"><div><img src="${f.ocean}">oceán</div><div><img src="${f.trail}">stezka</div></div>`+
+  `<div class="slots">${SITES.map(s=>`<div class="slot"><img src="${(f[s]||D.frag.now[s])}"></div>`).join("")}</div>`}
+ if(g.id==="adv")return tree(c.k);
+ return `<img src="${D.gallery[c.k]}">`;
+}
+function build(){
+ document.getElementById("app").innerHTML=GROUPS.map(g=>`<h2>${g.name} <small id="st-${g.id}"></small></h2>`+
+  (g.was?`<div class="was">${g.was()}</div>`:"")+`<div class="row">`+
+  g.cards.map(c=>`<div class="card ${g.wide?"wide":""} ${g.id==="gal"?"gal":""}" data-pick="${g.id}:${c.k}"><div class="lbl"><b class="k">${c.k}</b>${c.t}</div><div class="how">${c.h}</div>${body(g,c)}</div>`).join("")+
+  `<div class="card no" data-pick="${g.id}:X" title="nic z toho – zkusit jinak">✗</div></div>`).join("");
+ document.getElementById("note").value=NOTE;
+}
+function code(){
+ const t="kolo3: "+GROUPS.map(g=>g.code+" "+(S[g.id]||"?")).join(", ");
+ return NOTE.trim()?t+" | pozn: "+NOTE.trim():t;
+}
+function update(){
+ for(const c of document.querySelectorAll("[data-pick]")){const[id,k]=c.dataset.pick.split(":");c.classList.toggle("on",S[id]===k)}
+ for(const g of GROUPS){const el=document.getElementById("st-"+g.id),s=S[g.id];el.textContent=!s?"vyber 1":s==="X"?"zkusit jinak":"✓ "+s;el.className=s?"ok":""}
+ document.getElementById("count").textContent=`Tvůj výběr ${GROUPS.filter(g=>S[g.id]).length}/${GROUPS.length}:`;
+ document.getElementById("pickTxt").textContent=code();
+}
+function copied(b){b.textContent="Zkopírováno";setTimeout(()=>b.textContent="Zkopírovat",1200)}
+function copy(b){const box=document.getElementById("pickTxt");
+ const sel=()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy")}catch(e){}copied(b)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(box.textContent).then(()=>copied(b),sel);else sel()}
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-pick]");
+ if(c){const[id,k]=c.dataset.pick.split(":");if(S[id]===k)delete S[id];else S[id]=k;save();update();return}
+ if(e.target.id==="copy")copy(e.target);
+ if(e.target.id==="clear"){S={};NOTE="";document.getElementById("note").value="";save();update()}
+});
+document.getElementById("note").addEventListener("input",e=>{NOTE=e.target.value;save();update()});
+build();update();
+</script></body></html>
