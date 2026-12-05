@@ -1,0 +1,27 @@
+{
+  "parent": "meow_archaeology:collection/root",
+  "display": {
+    "icon": {
+      "id": "meow_archaeology:trail_encrusted_fragment"
+    },
+    "title": {
+      "translate": "advancements.meow_archaeology.collection.trail_fragment.title"
+    },
+    "description": {
+      "translate": "advancements.meow_archaeology.collection.trail_fragment.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_fragment": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:trail_encrusted_fragment"
+          }
+        ]
+      }
+    }
+  }
+}

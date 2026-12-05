@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "meow_archaeology:archaeologist_table"
+    },
+    "title": {
+      "translate": "advancements.meow_archaeology.collection.root.title"
+    },
+    "description": {
+      "translate": "advancements.meow_archaeology.collection.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:block/suspicious_sand_0",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:archaeologist_table"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -35,6 +35,20 @@ public final class ArchaeologyGameTest {
     }
 
     @GameTest
+    public void relicCollectionTabLoads(GameTestHelper test) {
+        var advancements = test.getLevel().getServer().getAdvancements();
+        var tab = advancements.getAllAdvancements().stream()
+            .filter(a -> a.id().getNamespace().equals(MeowArchaeology.MOD_ID) && a.id().getPath().startsWith("collection/")).toList();
+        test.assertTrue(tab.size() == 17, "expected 17 collection advancements, got " + tab.size());
+        var curator = advancements.get(MeowArchaeology.id("collection/curator"));
+        test.assertTrue(curator != null && curator.value().criteria().size() == 10, "curator should need all ten artifacts");
+        for (var holder : tab) {
+            test.assertTrue(holder.value().display().isPresent(), "advancement without display: " + holder.id());
+        }
+        test.succeed();
+    }
+
+    @GameTest
     public void goldenBrushUncoversInHalfTheTime(GameTestHelper test) {
         Player player = test.makeMockPlayer(GameType.SURVIVAL);
         test.assertTrue(brushUntilDone(test, player, new ItemStack(MeowArchaeology.BRUSHES.get(BrushTier.GOLDEN)), 5),

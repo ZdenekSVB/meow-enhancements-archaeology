@@ -1,0 +1,120 @@
+{
+  "parent": "meow_archaeology:collection/trail_strong",
+  "display": {
+    "icon": {
+      "id": "meow_archaeology:void_eye"
+    },
+    "title": {
+      "translate": "advancements.meow_archaeology.collection.curator.title"
+    },
+    "description": {
+      "translate": "advancements.meow_archaeology.collection.curator.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "scarab_amulet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:scarab_amulet"
+          }
+        ]
+      }
+    },
+    "sun_disk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:sun_disk"
+          }
+        ]
+      }
+    },
+    "tide_shell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:tide_shell"
+          }
+        ]
+      }
+    },
+    "drowned_crown": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:drowned_crown"
+          }
+        ]
+      }
+    },
+    "pilgrim_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:pilgrim_lantern"
+          }
+        ]
+      }
+    },
+    "ancestor_chronicle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:ancestor_chronicle"
+          }
+        ]
+      }
+    },
+    "withered_bone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:withered_bone"
+          }
+        ]
+      }
+    },
+    "nether_heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:nether_heart"
+          }
+        ]
+      }
+    },
+    "shulker_pearl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:shulker_pearl"
+          }
+        ]
+      }
+    },
+    "void_eye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:void_eye"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

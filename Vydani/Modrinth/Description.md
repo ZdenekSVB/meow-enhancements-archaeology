@@ -1,8 +1,12 @@
+![Archaeology](https://cdn.modrinth.com/data/mgFaWoDE/images/03952b7f5e306c452c05a586d7ba2308d888e0ff.png)
+
 More to find when you brush suspicious sand and gravel: better brushes, rare treasures, and ancient artifacts you piece together at an archaeologist's table and use as active abilities.
 
 > **Alpha.** Not yet tested much in game, feedback welcome.
 
 ## Four new brushes
+
+![Four new brushes](https://cdn.modrinth.com/data/mgFaWoDE/images/a3fe453a2d467ba78330fad7817bb55a1a0ea20a.png)
 
 | Brush | What it does |
 | --- | --- |
@@ -17,15 +21,21 @@ All four work in dispensers and can brush scutes off armadillos, like the vanill
 
 Desert pyramids and wells, ocean ruins and trail ruins can now give a rare vanilla treasure (about 1–2 %): a Totem of Undying, an Enchanted Golden Apple, a Heart of the Sea, a Trident and more, depending on the site. The vanilla loot tables are not replaced, so other mods and datapacks that add to them keep working.
 
-## Nether and End dig sites
+## Dig sites
+
+![Five dig sites](https://cdn.modrinth.com/data/mgFaWoDE/images/1b7471aab66d3d7c23cb33b47548177ce48edfc9.png)
 
 Out in the open, not inside structures: **suspicious soul sand** in soul sand valleys, **suspicious gravel** on Nether gravel, and **suspicious end stone** on the outer End islands. Only a netherite brush uncovers them. They hold the Nether and End encrusted fragments and rare finds such as netherite scrap, the Pigstep disc, shulker shells or a dragon head.
 
 ## Artifacts
 
+![Dig, clean, rebuild](https://cdn.modrinth.com/data/mgFaWoDE/images/a86712a425e4204a0c5301a451b33bc3ce1768c9.png)
+
 Sometimes brushing turns up 1–4 **encrusted fragments** instead of the usual find. Clean them at the **Archaeologist's Table** with any brush: each fragment becomes a random piece of an artifact from that site. Put the pieces together in the table's 3×3 grid. A weak artifact needs 4 pieces, a strong one needs 9, and the missing pieces show as faded outlines.
 
 Artifacts are animated: the lantern flickers, the heart beats, the eye looks around. They are used with right click and then recharge. Near their home (the desert artifacts in a desert, the ocean ones in water…) they recharge twice as fast.
+
+![Ten artifacts](https://cdn.modrinth.com/data/mgFaWoDE/images/7907e5d1a2e891b056b0654b2d31f8c7369cc164.png)
 
 | Site | Weak artifact | Strong artifact |
 | --- | --- | --- |

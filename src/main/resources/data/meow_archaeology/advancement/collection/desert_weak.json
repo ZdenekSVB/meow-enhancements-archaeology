@@ -1,0 +1,27 @@
+{
+  "parent": "meow_archaeology:collection/desert_fragment",
+  "display": {
+    "icon": {
+      "id": "meow_archaeology:scarab_amulet"
+    },
+    "title": {
+      "translate": "item.meow_archaeology.scarab_amulet"
+    },
+    "description": {
+      "translate": "advancements.meow_archaeology.collection.desert_weak.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_artifact": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "meow_archaeology:scarab_amulet"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Advancements: a "Relic Collection" tab with one branch per dig site (fragment, weak artifact, strong artifact) and the "Curator" challenge for all ten artifacts.
+
 ## 0.2.0+26.3 (alpha)
 
 - Nether and End dig sites, out in the open landscape: suspicious soul sand in soul sand valleys, suspicious gravel on Nether gravel, and suspicious end stone on the outer End islands.
