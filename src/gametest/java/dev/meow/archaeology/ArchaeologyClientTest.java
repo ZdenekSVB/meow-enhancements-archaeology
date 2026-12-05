@@ -277,9 +277,10 @@ public final class ArchaeologyClientTest implements FabricClientGameTest {
     private static void netherSites(ClientGameTestContext context, TestSingleplayerContext world) {
         BlockPos valley = world.getServer().computeOnServer(server -> closest(server.getLevel(Level.NETHER), Biomes.SOUL_SAND_VALLEY, BlockPos.ZERO));
         if (valley == null) throw new AssertionError("No soul sand valley near the Nether origin");
-        Sites sites = scan(world, Level.NETHER, valley, 4);
+        Sites sites = scan(world, Level.NETHER, valley, 4, Biomes.SOUL_SAND_VALLEY, 40);
         MeowArchaeology.LOGGER.info("Client test: soul sand valley at {}: {} suspicious soul sand, {} suspicious gravel with this mod's loot, "
-            + "{} with a wrong loot table, in 9x9 chunks", valley, sites.first.size(), sites.second.size(), sites.wrongLoot);
+            + "{} with a wrong loot table, in 9x9 chunks ({} of them in the valley)", valley, sites.first.size(), sites.second.size(),
+            sites.wrongLoot, sites.biomeChunks);
         if (sites.first.isEmpty()) throw new AssertionError("No suspicious soul sand generated in a soul sand valley");
         if (sites.second.isEmpty()) throw new AssertionError("No Nether gravel site generated");
         if (sites.wrongLoot > 0) throw new AssertionError(sites.wrongLoot + " site blocks have no or a wrong loot table");
@@ -290,9 +291,9 @@ public final class ArchaeologyClientTest implements FabricClientGameTest {
     private static void endSites(ClientGameTestContext context, TestSingleplayerContext world) {
         BlockPos highlands = world.getServer().computeOnServer(server -> closest(server.getLevel(Level.END), Biomes.END_HIGHLANDS, new BlockPos(1500, 64, 0)));
         if (highlands == null) throw new AssertionError("No End highlands found");
-        Sites sites = scan(world, Level.END, highlands, 5);
-        MeowArchaeology.LOGGER.info("Client test: End highlands at {}: {} suspicious end stone, {} with a wrong loot table, in 11x11 chunks",
-            highlands, sites.first.size(), sites.wrongLoot);
+        Sites sites = scan(world, Level.END, highlands, 5, Biomes.END_HIGHLANDS, 64);
+        MeowArchaeology.LOGGER.info("Client test: End highlands at {}: {} suspicious end stone, {} with a wrong loot table, in 11x11 chunks ({} of them highlands)",
+            highlands, sites.first.size(), sites.wrongLoot, sites.biomeChunks);
         if (sites.first.isEmpty()) throw new AssertionError("No suspicious end stone generated in the outer End");
         if (sites.wrongLoot > 0) throw new AssertionError(sites.wrongLoot + " site blocks have no or a wrong loot table");
         showSite(context, world, "minecraft:the_end", sites.first.getFirst(), OtherworldSites.SUSPICIOUS_END_STONE, "end-site");
@@ -303,13 +304,14 @@ public final class ArchaeologyClientTest implements FabricClientGameTest {
         return found == null ? null : found.getFirst();
     }
 
-    private record Sites(List<BlockPos> first, List<BlockPos> second, int wrongLoot) {
+    private record Sites(List<BlockPos> first, List<BlockPos> second, int wrongLoot, int biomeChunks) {
     }
 
-    /** Generates (2r+1)^2 chunks around the position, one row per server call, and collects the site blocks. */
-    private static Sites scan(TestSingleplayerContext world, ResourceKey<Level> dimension, BlockPos center, int radius) {
+    /** Generates (2r+1)^2 chunks around the position, one row per server call, collects the site blocks and counts chunks of the biome. */
+    private static Sites scan(TestSingleplayerContext world, ResourceKey<Level> dimension, BlockPos center, int radius,
+                              ResourceKey<Biome> biome, int biomeY) {
         List<BlockPos> first = new ArrayList<>(), second = new ArrayList<>();
-        int[] wrong = {0};
+        int[] wrong = {0}, inBiome = {0};
         int cx = center.getX() >> 4, cz = center.getZ() >> 4;
         for (int dx = -radius; dx <= radius; dx++) {
             int x = cx + dx;
@@ -317,6 +319,7 @@ public final class ArchaeologyClientTest implements FabricClientGameTest {
                 ServerLevel level = server.getLevel(dimension);
                 for (int z = cz - radius; z <= cz + radius; z++) {
                     var chunk = (LevelChunk) level.getChunk(x, z, ChunkStatus.FULL, true);
+                    if (level.getBiome(new BlockPos(x * 16 + 8, biomeY, z * 16 + 8)).is(biome)) inBiome[0]++;
                     var sections = chunk.getSections();
                     for (int s = 0; s < sections.length; s++) {
                         var section = sections[s];
@@ -343,7 +346,7 @@ public final class ArchaeologyClientTest implements FabricClientGameTest {
                 }
             });
         }
-        return new Sites(first, second, wrong[0]);
+        return new Sites(first, second, wrong[0], inBiome[0]);
     }
 
     private static String lootOf(ServerLevel level, BlockPos pos) {

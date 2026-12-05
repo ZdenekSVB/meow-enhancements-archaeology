@@ -2,12 +2,8 @@
   "feature": "meow_archaeology:soul_sand_valley_site",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 3
-    },
-    {
       "type": "minecraft:count",
-      "count": 2
+      "count": 4
     },
     {
       "type": "minecraft:in_square"
@@ -17,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "min_inclusive": {
-          "absolute": 28
+          "absolute": 26
         },
         "max_inclusive": {
-          "absolute": 100
+          "absolute": 72
         }
       }
     },
