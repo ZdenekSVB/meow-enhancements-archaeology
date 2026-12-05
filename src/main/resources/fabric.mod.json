@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Meow Enhancements — Archaeology",
   "description": "More to dig up: rare relics, ancient artifacts and lost treasures hidden in suspicious sand and gravel.",
+  "icon": "assets/meow_archaeology/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
