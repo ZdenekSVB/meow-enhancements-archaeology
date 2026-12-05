@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0+26.3 (alpha)
 
 - Advancements: a "Relic Collection" tab with one branch per dig site (fragment, weak artifact, strong artifact) and the "Curator" challenge for all ten artifacts.
+- With Meow Enhancements: Fletching Table installed, its Ancient Quiver Clasp can be dug up at trail ruins (about 0.6 % of common and 1.5 % of rare suspicious gravel). Without it nothing changes.
 
 ## 0.2.0+26.3 (alpha)
 

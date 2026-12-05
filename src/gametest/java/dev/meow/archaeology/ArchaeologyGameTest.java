@@ -35,6 +35,47 @@ public final class ArchaeologyGameTest {
     }
 
     @GameTest
+    public void fletchingClaspJoinsTrailFindsOnlyWhenInjected(GameTestHelper test) {
+        var server = test.getLevel().getServer();
+        Player player = test.makeMockPlayer(GameType.SURVIVAL);
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(test.getLevel())
+            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(test.absolutePos(SAND)))
+            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, player)
+            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, new ItemStack(Items.BRUSH))
+            .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ARCHAEOLOGY);
+        for (var entry : dev.meow.archaeology.compat.FletchingCompat.weights().entrySet()) {
+            LootTable original = server.reloadableRegistries().getLootTable(entry.getKey());
+            test.assertTrue(original != LootTable.EMPTY, "missing " + entry.getKey().identifier());
+            // Fletching is not installed here, so the real table must stay as it is; a stand-in item shows the injection.
+            LootTable injected = dev.meow.archaeology.compat.FletchingCompat.addFind(
+                net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder.copyOf(original), Items.NAUTILUS_SHELL, entry.getValue()).build();
+            int inOriginal = 0, inInjected = 0, total = 0;
+            for (long seed = 1; seed <= 4000; seed++) {
+                for (ItemStack stack : original.getRandomItems(params, seed)) if (stack.is(Items.NAUTILUS_SHELL)) inOriginal++;
+                var drops = injected.getRandomItems(params, seed);
+                test.assertTrue(drops.size() <= 1, "one brush must give at most one stack, got " + drops);
+                for (ItemStack stack : drops) if (stack.is(Items.NAUTILUS_SHELL)) inInjected++;
+                total++;
+            }
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(dev.meow.archaeology.compat.FletchingCompat.MOD_ID)) {
+                // With Fletching installed (only when its jar is dropped into the test run), the real table gives clasps.
+                var clasp = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(dev.meow.archaeology.compat.FletchingCompat.CLASP);
+                int clasps = 0;
+                for (long seed = 1; seed <= 4000; seed++) {
+                    for (ItemStack stack : original.getRandomItems(params, seed)) if (stack.is(clasp)) clasps++;
+                }
+                MeowArchaeology.LOGGER.info("Fletching loaded: {} clasps in 4000 rolls of {}", clasps, entry.getKey().identifier());
+                test.assertTrue(clasps > 0, "Fletching is loaded but no clasp in " + entry.getKey().identifier());
+            }
+            test.assertTrue(inOriginal == 0, "table changed by something else");
+            double share = inInjected / (double) total;
+            test.assertTrue(share > entry.getValue() / 2000.0 && share < entry.getValue() / 500.0,
+                "clasp share " + share + " for weight " + entry.getValue() + " in " + entry.getKey().identifier());
+        }
+        test.succeed();
+    }
+
+    @GameTest
     public void relicCollectionTabLoads(GameTestHelper test) {
         var advancements = test.getLevel().getServer().getAdvancements();
         var tab = advancements.getAllAdvancements().stream()

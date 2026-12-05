@@ -45,9 +45,13 @@ Artifacts are animated: the lantern flickers, the heart beats, the eye looks aro
 | Nether | Withered Bone: fires a wither skull | Nether Heart: a ring of fire, you resist fire |
 | End | Shulker Pearl: levitates mobs in front of you | Void Eye: teleports you where you look |
 
+## Advancements
+
+A **Relic Collection** tab: one branch per dig site (fragment, weak artifact, strong artifact) and the **Curator** challenge for all ten artifacts.
+
 ## Compatibility
 
-Everything is under the mod's own namespace. It does not need any other Meow Enhancements mod and plays well with them in the same instance.
+Everything is under the mod's own namespace. It does not need any other Meow Enhancements mod and plays well with them in the same instance. With **Fletching Table** installed, its Ancient Quiver Clasp can also be dug up at trail ruins.
 
 **Minecraft Java 26.3 · Fabric · Requires Fabric API on client and server.** English and Czech included.
 

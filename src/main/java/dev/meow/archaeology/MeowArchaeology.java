@@ -55,6 +55,7 @@ public final class MeowArchaeology implements ModInitializer {
     public void onInitialize() {
         ArchaeologyContent.initialize();
         dev.meow.archaeology.site.OtherworldSites.initialize();
+        dev.meow.archaeology.compat.FletchingCompat.initialize();
         dev.meow.archaeology.artifact.ArtifactAbilities.initialize();
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries ->
             entries.insertAfter(Items.BRUSH, BRUSHES.values().toArray(Item[]::new)));
