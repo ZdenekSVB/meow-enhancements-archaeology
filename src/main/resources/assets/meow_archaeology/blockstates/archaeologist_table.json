@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meow_archaeology:block/archaeologist_table"
+    },
+    "facing=east": {
+      "model": "meow_archaeology:block/archaeologist_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "meow_archaeology:block/archaeologist_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "meow_archaeology:block/archaeologist_table",
+      "y": 270
+    }
+  }
+}

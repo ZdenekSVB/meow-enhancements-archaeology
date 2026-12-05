@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "meow_archaeology:desert_encrusted_fragment",
+    "meow_archaeology:ocean_encrusted_fragment",
+    "meow_archaeology:trail_encrusted_fragment",
+    "meow_archaeology:nether_encrusted_fragment",
+    "meow_archaeology:end_encrusted_fragment"
+  ]
+}

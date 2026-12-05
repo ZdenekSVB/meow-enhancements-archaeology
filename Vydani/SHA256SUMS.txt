@@ -1,0 +1,2 @@
+9fa785e0aaedb3e62402d31a1c8f2cc1e01e3cf2fe4d3b971d2025685f9db202 *meow-archaeology-0.1.0+26.3.jar
+52ff115da0e21e44ae6d6d35eb501204a47f83310d873901cdb97fb50ba23f4f *meow-archaeology-0.1.1+26.3.jar

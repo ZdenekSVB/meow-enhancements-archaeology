@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brush": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#meow_archaeology:brushes"
+          }
+        ]
+      }
+    },
+    "has_fragment": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#meow_archaeology:encrusted_fragments"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "meow_archaeology:archaeologist_table"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brush",
+      "has_fragment"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "meow_archaeology:archaeologist_table"
+    ]
+  }
+}

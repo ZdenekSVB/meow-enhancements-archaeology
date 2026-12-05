@@ -1,0 +1,83 @@
+package dev.meow.archaeology;
+
+import java.util.HashSet;
+import java.util.Set;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BrushableBlockEntity;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.AABB;
+
+public final class ArchaeologyGameTest {
+    private static final BlockPos SAND = new BlockPos(1, 2, 1);
+
+    @GameTest
+    public void extraFindTablesLoadForEveryVanillaSite(GameTestHelper test) {
+        var registries = test.getLevel().getServer().reloadableRegistries();
+        for (ResourceKey<LootTable> site : new ResourceKey[] {BuiltInLootTables.DESERT_PYRAMID_ARCHAEOLOGY, BuiltInLootTables.DESERT_WELL_ARCHAEOLOGY,
+            BuiltInLootTables.OCEAN_RUIN_COLD_ARCHAEOLOGY, BuiltInLootTables.OCEAN_RUIN_WARM_ARCHAEOLOGY,
+            BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_COMMON, BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_RARE}) {
+            var extra = ArchaeologyLoot.extraTable(site);
+            test.assertTrue(extra != null && registries.getLootTable(extra) != LootTable.EMPTY, "missing extra finds for " + site.identifier());
+        }
+        test.succeed();
+    }
+
+    @GameTest
+    public void goldenBrushUncoversInHalfTheTime(GameTestHelper test) {
+        Player player = test.makeMockPlayer(GameType.SURVIVAL);
+        test.assertTrue(brushUntilDone(test, player, new ItemStack(MeowArchaeology.BRUSHES.get(BrushTier.GOLDEN)), 5),
+            "golden brush should finish after 10 strokes 5 ticks apart");
+        test.assertFalse(brushUntilDone(test, player, new ItemStack(Items.BRUSH), 5),
+            "vanilla brush must still ignore strokes faster than every 10 ticks");
+        test.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void desertPyramidSometimesGivesExtraFinds(GameTestHelper test) {
+        Player player = test.makeMockPlayer(GameType.SURVIVAL);
+        Set<Item> extras = Set.of(Items.GOLD_INGOT, Items.GOLDEN_CARROT, Items.GOLDEN_APPLE, Items.GOLDEN_HORSE_ARMOR, Items.BOOK,
+            Items.ENCHANTED_BOOK, Items.TOTEM_OF_UNDYING, Items.ENCHANTED_GOLDEN_APPLE);
+        Set<Item> found = new HashSet<>();
+        for (int trial = 0; trial < 200; trial++) {
+            test.setBlock(SAND.below(), Blocks.STONE);
+            test.setBlock(SAND, Blocks.SUSPICIOUS_SAND);
+            var sand = test.getBlockEntity(SAND, BrushableBlockEntity.class);
+            sand.setLootTable(BuiltInLootTables.DESERT_PYRAMID_ARCHAEOLOGY, 0x9E3779B97F4A7C15L * (trial + 1));
+            brushUntilDone(test, player, new ItemStack(Items.BRUSH), 10);
+            for (ItemEntity drop : test.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(test.absolutePos(SAND)).inflate(2))) {
+                found.add(drop.getItem().getItem());
+                drop.discard();
+            }
+        }
+        test.assertTrue(found.stream().anyMatch(extras::contains), "no extra find in 200 brushed blocks: " + found);
+        test.assertTrue(found.contains(Items.TNT) || found.contains(Items.EMERALD) || found.contains(Items.DIAMOND)
+            || found.contains(Items.GUNPOWDER), "vanilla finds must still drop: " + found);
+        test.succeed();
+    }
+
+    /** Brushes a fresh suspicious sand ten times, {@code spacing} ticks apart, and says whether it was uncovered. */
+    private static boolean brushUntilDone(GameTestHelper test, Player player, ItemStack brush, int spacing) {
+        test.setBlock(SAND.below(), Blocks.STONE);
+        if (!test.getBlockState(SAND).is(Blocks.SUSPICIOUS_SAND)) test.setBlock(SAND, Blocks.SUSPICIOUS_SAND);
+        var sand = test.getBlockEntity(SAND, BrushableBlockEntity.class);
+        long time = test.getLevel().getGameTime();
+        for (int stroke = 0; stroke < 10; stroke++) {
+            if (sand.brush(time + (long) stroke * spacing, test.getLevel(), player, Direction.UP, brush)) return true;
+        }
+        boolean done = !test.getBlockState(SAND).is(Blocks.SUSPICIOUS_SAND);
+        test.setBlock(SAND, Blocks.AIR);
+        return done;
+    }
+}

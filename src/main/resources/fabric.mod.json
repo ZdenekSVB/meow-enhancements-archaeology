@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "meow_archaeology",
+  "version": "${version}",
+  "name": "Meow Enhancements — Archaeology",
+  "description": "More to dig up: rare relics, ancient artifacts and lost treasures hidden in suspicious sand and gravel.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.meow.archaeology.MeowArchaeology"
+    ],
+    "client": [
+      "dev.meow.archaeology.client.MeowArchaeologyClient"
+    ]
+  },
+  "mixins": [
+    "meow_archaeology.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "meow_fletching": "*"
+  }
+}

@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.2.0+26.3 (alpha)
+
+- Nether and End dig sites, out in the open landscape: suspicious soul sand in soul sand valleys, suspicious gravel on Nether gravel, and suspicious end stone on the outer End islands.
+- Only the netherite brush uncovers them. Each site has its own finds: Nether or End encrusted fragments, plus things like netherite scrap, the Pigstep disc and wither skeleton skulls in the Nether, or shulker shells, dragon's breath and a dragon head in the End.
+- Vanilla suspicious gravel elsewhere still gives way to any brush.
+
+## 0.1.1+26.3 (alpha)
+
+- Final textures: artifacts redrawn with volume and light and animated (the lantern flickers, the heart beats, the eye looks around), pieces are painted sherds, encrusted fragments are broken-off corners of the suspicious block, and the archaeologist's table has sorting trays on top.
+
+## 0.1.0+26.3 (alpha)
+
+- Golden, diamond, emerald and netherite brushes: faster, more durable, luckier, and fire resistant for the coming Nether and End sites.
+- Rare vanilla treasures at desert, ocean and trail ruin sites (Totem of Undying, Enchanted Golden Apple, Heart of the Sea, Trident and more).
+- Encrusted fragments, the Archaeologist's Table and ten artifacts (five weak, five strong) with active abilities and a cooldown that is halved near their home.
+- Placeholder textures for fragments, pieces, artifacts and the table.

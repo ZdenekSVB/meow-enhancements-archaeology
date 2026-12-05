@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "meow_archaeology:block/archaeologist_table_side",
+    "up": "meow_archaeology:block/archaeologist_table_top",
+    "down": "meow_archaeology:block/archaeologist_table_bottom",
+    "north": "meow_archaeology:block/archaeologist_table_front",
+    "south": "meow_archaeology:block/archaeologist_table_side",
+    "east": "meow_archaeology:block/archaeologist_table_side",
+    "west": "meow_archaeology:block/archaeologist_table_side"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "#meow_archaeology:brushes",
+    "S": "minecraft:paper",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "SBS",
+    "PPP",
+    "P P"
+  ],
+  "result": {
+    "id": "meow_archaeology:archaeologist_table"
+  }
+}

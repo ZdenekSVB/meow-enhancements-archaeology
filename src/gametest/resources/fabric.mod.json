@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "meow_archaeology_test",
+  "version": "1.0.0",
+  "name": "Meow Archaeology Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.meow.archaeology.ArchaeologyGameTest",
+      "dev.meow.archaeology.ArtifactGameTest",
+      "dev.meow.archaeology.OtherworldSitesGameTest"
+    ]
+  }
+}

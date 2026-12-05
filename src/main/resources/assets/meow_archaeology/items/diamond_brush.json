@@ -1,0 +1,35 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:use_cycle",
+    "period": 10.0,
+    "scale": 0.1,
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "meow_archaeology:item/diamond_brush_brushing_0"
+        },
+        "threshold": 0.25
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "meow_archaeology:item/diamond_brush_brushing_1"
+        },
+        "threshold": 0.5
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "meow_archaeology:item/diamond_brush_brushing_2"
+        },
+        "threshold": 0.75
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "meow_archaeology:item/diamond_brush"
+    }
+  }
+}

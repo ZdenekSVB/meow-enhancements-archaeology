@@ -1,0 +1,8 @@
+{
+  "type": "meow_archaeology:suspicious_patch",
+  "target": "minecraft:end_stone",
+  "suspicious": "meow_archaeology:suspicious_end_stone",
+  "loot_table": "meow_archaeology:archaeology/end/outer_islands",
+  "count": 3,
+  "tries": 48
+}
