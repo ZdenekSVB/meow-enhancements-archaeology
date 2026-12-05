@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1+26.3 (alpha)
+
+- Balanced dig sites: suspicious soul sand now turns up about once every four soul sand valley chunks (it was very rare), while suspicious end stone in the outer End is about half as common as before.
+- The mod shows the Meow Enhancements icon in Mod Menu.
+
 ## 0.3.0+26.3 (alpha)
 
 - Advancements: a "Relic Collection" tab with one branch per dig site (fragment, weak artifact, strong artifact) and the "Curator" challenge for all ten artifacts.
