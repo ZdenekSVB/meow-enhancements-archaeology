@@ -24,3 +24,9 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 Uživatel během práce pracuje na počítači dál — build a testy jen přes Gradle na pozadí, ve hře testuje uživatel sám.
 
 Na tomto PC není JDK v PATH; Gradle spouštěj s `JAVA_HOME` na JBR z IntelliJ (`%LOCALAPPDATA%\Programs\IntelliJ IDEA 2026.1\jbr`, Java 25).
+
+## Verzování
+
+- GitHub: veřejné repo [ZdenekSVB/meow-enhancements-archaeology](https://github.com/ZdenekSVB/meow-enhancements-archaeology), větev `main`.
+- Push s tokenem z uživatelské proměnné `PERSONAL_GITHUB_TOKEN` (hodnotu nikdy nevypisovat ani neukládat do URL remote ani do configu): `GH_TOKEN` pro `gh`, pro push `git -c credential.helper= -c "credential.helper=!gh auth git-credential" push`.
+- Commity `typ(oblast): co a proč` s lokální identitou repa (ZdenekSVB + GitHub noreply e-mail), nikdy force push.
