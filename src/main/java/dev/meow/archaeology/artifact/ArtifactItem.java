@@ -61,8 +61,12 @@ public class ArtifactItem extends Item {
 
     private void startCooldown(ItemStack stack, Player player) {
         if (player.isCreative()) return;
-        int ticks = artifact.site.isHome(player) ? artifact.cooldownTicks / 2 : artifact.cooldownTicks;
-        player.getCooldowns().addCooldown(stack, ticks);
+        player.getCooldowns().addCooldown(stack, cooldownFor(player));
+    }
+
+    /** Cooldown in ticks for this player right now: half in the artifact's home site. */
+    public int cooldownFor(Player player) {
+        return artifact.site.isHome(player) ? artifact.cooldownTicks / 2 : artifact.cooldownTicks;
     }
 
     @Override

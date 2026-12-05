@@ -21,7 +21,7 @@ fabricApi {
         createSourceSet = true
         modId = 'meow_archaeology_test'
         enableGameTests = true
-        enableClientGameTests = false
+        enableClientGameTests = true
     }
 }
 
@@ -33,6 +33,12 @@ dependencies {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// Client tests run in a hidden window (see HiddenWindowMixin) and without sound.
+tasks.named('runClientGameTest') {
+    environment 'ALSOFT_DRIVERS', 'null'
+    environment 'SDL_AUDIO_DRIVER', 'dummy'
 }
 
 tasks.withType(JavaCompile).configureEach {

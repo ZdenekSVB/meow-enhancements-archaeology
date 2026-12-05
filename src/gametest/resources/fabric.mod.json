@@ -8,7 +8,14 @@
     "fabric-gametest": [
       "dev.meow.archaeology.ArchaeologyGameTest",
       "dev.meow.archaeology.ArtifactGameTest",
-      "dev.meow.archaeology.OtherworldSitesGameTest"
+      "dev.meow.archaeology.OtherworldSitesGameTest",
+      "dev.meow.archaeology.GameplayGameTest"
+    ],
+    "fabric-client-gametest": [
+      "dev.meow.archaeology.ArchaeologyClientTest"
     ]
-  }
+  },
+  "mixins": [
+    {"config": "meow_archaeology_test.mixins.json", "environment": "client"}
+  ]
 }
