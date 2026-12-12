@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.level.block.DispenserBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -38,7 +38,7 @@ public final class MeowArchaeology implements ModInitializer {
         for (BrushTier tier : BrushTier.values()) {
             Identifier id = id(tier.name);
             Item.Properties properties = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
-                .durability(tier.durability).repairable(tier.repairItem);
+                .durability(tier.durability).repairable(tier.repairItem).dispensed(DispenseBehaviorIds.BRUSH);
             if (tier.otherworldly) properties.fireResistant();
             if (tier.luck != 0) {
                 properties.attributes(ItemAttributeModifiers.builder()
@@ -60,9 +60,7 @@ public final class MeowArchaeology implements ModInitializer {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries ->
             entries.insertAfter(Items.BRUSH, BRUSHES.values().toArray(Item[]::new)));
 
-        // Same tricks as the vanilla brush: brushing scutes off armadillos, also from a dispenser.
-        var dispense = DispenserBlock.DISPENSER_REGISTRY.get(Items.BRUSH);
-        if (dispense != null) BRUSHES.values().forEach(brush -> DispenserBlock.registerBehavior(brush, dispense));
+        // Same tricks as the vanilla brush: brushing scutes off armadillos (from a dispenser too, see dispensed() above).
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
             ItemStack stack = player.getItemInHand(hand);
             if (!(stack.getItem() instanceof ArchaeologyBrushItem) || !(entity instanceof Armadillo armadillo)) return InteractionResult.PASS;

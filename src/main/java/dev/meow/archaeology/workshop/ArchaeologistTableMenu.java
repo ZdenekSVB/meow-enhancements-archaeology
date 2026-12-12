@@ -48,13 +48,13 @@ public class ArchaeologistTableMenu extends AbstractContainerMenu {
         this.table = table;
         this.data = data;
         table.startOpen(inventory.player);
-        addSlot(new Slot(table, FRAGMENT, FRAGMENT_X, FRAGMENT_Y) {
+        addSlot(new Slot(table, FRAGMENT, FRAGMENT_X, FRAGMENT_Y, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof EncrustedFragmentItem;
             }
         });
-        addSlot(new Slot(table, BRUSH, BRUSH_X, BRUSH_Y) {
+        addSlot(new Slot(table, BRUSH, BRUSH_X, BRUSH_Y, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(ArchaeologyTags.BRUSHES);
@@ -66,7 +66,7 @@ public class ArchaeologistTableMenu extends AbstractContainerMenu {
             }
         });
         for (int i = 0; i < GRID_SIZE; i++) {
-            addSlot(new Slot(table, GRID + i, GRID_X + (i % 3) * 18, GRID_Y + (i / 3) * 18) {
+            addSlot(new Slot(table, GRID + i, GRID_X + (i % 3) * 18, GRID_Y + (i / 3) * 18, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return stack.getItem() instanceof ArtifactPieceItem;
@@ -78,7 +78,7 @@ public class ArchaeologistTableMenu extends AbstractContainerMenu {
                 }
             });
         }
-        addSlot(new Slot(result, 0, RESULT_X, RESULT_Y) {
+        addSlot(new Slot(result, 0, RESULT_X, RESULT_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

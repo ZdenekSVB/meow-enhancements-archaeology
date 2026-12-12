@@ -26,7 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -58,7 +58,7 @@ public final class ArchaeologyContent {
     public static final Block TABLE = Registry.register(BuiltInRegistries.BLOCK, MeowArchaeology.id("archaeologist_table"),
         new ArchaeologistTableBlock(BlockBehaviour.Properties.of()
             .setId(ResourceKey.create(Registries.BLOCK, MeowArchaeology.id("archaeologist_table")))
-            .mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
+            .mapColor(MapColor.WOOD).strength(2.5f).sound(BlockSoundSets.WOOD).ignitedByLava()));
     public static final BlockItem TABLE_ITEM = item("archaeologist_table",
         new BlockItem(TABLE, properties("archaeologist_table").useBlockDescriptionPrefix()));
     public static final BlockEntityType<ArchaeologistTableBlockEntity> TABLE_ENTITY = Registry.register(

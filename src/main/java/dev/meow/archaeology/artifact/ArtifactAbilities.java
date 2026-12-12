@@ -5,6 +5,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -119,7 +120,7 @@ public final class ArtifactAbilities {
             drowned.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 30 * 20 + 40, 0, false, false));
             ArtifactAllies.befriend(drowned, until);
             level.addFreshEntity(drowned);
-            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, drowned.getX(), drowned.getY() + 0.5, drowned.getZ(), 30, 0.3, 0.6, 0.3, 0.1);
+            level.sendParticles(new BubbleColumnUpParticleOptions(0.5f), drowned.getX(), drowned.getY() + 0.5, drowned.getZ(), 30, 0.3, 0.6, 0.3, 0.1);
             spawned++;
         }
         if (spawned > 0) effects(level, player, ParticleTypes.NAUTILUS, 20, SoundEvents.CONDUIT_ACTIVATE);
@@ -164,7 +165,7 @@ public final class ArtifactAbilities {
         }
         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 30 * 20, 0));
         ring(level, player, ParticleTypes.FLAME, 6);
-        effects(level, player, ParticleTypes.LAVA, 8, SoundEvents.BLAZE_SHOOT);
+        effects(level, player, ParticleTypes.LAVA, 8, SoundEvents.BLAZE_SHOOT.value());
         return true;
     }
 

@@ -16,7 +16,7 @@ import dev.meow.archaeology.workshop.ArchaeologistTableBlockEntity;
 import dev.meow.archaeology.workshop.ArchaeologistTableMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -36,13 +36,13 @@ public final class ArchaeologistTableScreen extends AbstractContainerScreen<Arch
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractBackground(g, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
         int x = leftPos, y = topPos;
-        g.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        g.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
         int cleaned = Mth.ceil(menu.cleaningProgress() * 24);
-        if (cleaned > 0) g.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS, 24, 16, 0, 0, x + CLEAN_ARROW_X, y + CLEAN_ARROW_Y, cleaned, 16);
-        if (menu.getSlot(RESULT_SLOT).hasItem()) g.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS, x + RESULT_ARROW_X, y + RESULT_ARROW_Y, 24, 16);
+        if (cleaned > 0) g.blitSprite(GuiPipeline.TEXTURED, PROGRESS, 24, 16, 0, 0, x + CLEAN_ARROW_X, y + CLEAN_ARROW_Y, cleaned, 16);
+        if (menu.getSlot(RESULT_SLOT).hasItem()) g.blitSprite(GuiPipeline.TEXTURED, PROGRESS, x + RESULT_ARROW_X, y + RESULT_ARROW_Y, 24, 16);
         drawGhosts(g, x, y);
     }
 

@@ -14,7 +14,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BrushableBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -32,10 +32,10 @@ import org.jspecify.annotations.Nullable;
 public final class OtherworldSites {
     public static final Block SUSPICIOUS_SOUL_SAND = block("suspicious_soul_sand", Blocks.SOUL_SAND,
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.COW_BELL)
-            .strength(0.25f).sound(SoundType.SOUL_SAND).pushReaction(PushReaction.POPPED));
+            .strength(0.25f).sound(BlockSoundSets.SOUL_SAND).pushReaction(PushReaction.POPPED));
     public static final Block SUSPICIOUS_END_STONE = block("suspicious_end_stone", Blocks.END_STONE,
         BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM)
-            .strength(0.25f).sound(SoundType.STONE).pushReaction(PushReaction.POPPED));
+            .strength(0.25f).sound(BlockSoundSets.STONE).pushReaction(PushReaction.POPPED));
     public static final BlockItem SUSPICIOUS_SOUL_SAND_ITEM = item(SUSPICIOUS_SOUL_SAND);
     public static final BlockItem SUSPICIOUS_END_STONE_ITEM = item(SUSPICIOUS_END_STONE);
 

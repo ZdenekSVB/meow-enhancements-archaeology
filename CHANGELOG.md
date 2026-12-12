@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2+26.4 (alpha)
+
+- Now for Minecraft 26.4 (Fabric API 0.169.3+26.4). Same content as 0.3.1.
+
 ## 0.3.1+26.3 (alpha)
 
 - Balanced dig sites: suspicious soul sand now turns up about once every four soul sand valley chunks (it was very rare), while suspicious end stone in the outer End is about half as common as before.
