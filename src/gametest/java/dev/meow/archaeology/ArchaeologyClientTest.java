@@ -165,6 +165,12 @@ public final class ArchaeologyClientTest implements FabricClientGameTest {
         context.takeScreenshot("table-strong-artifact");
         context.getInput().setCursorPos(0, 0);
         context.runOnClient(client -> client.player.closeContainer());
+        // The server must have closed the table too before the next step changes the player's inventory.
+        context.waitFor(client -> client.gui.screen() == null);
+        for (int tick = 0; !world.getServer().computeOnServer(server -> player(server).containerMenu == player(server).inventoryMenu); tick++) {
+            if (tick > 100) throw new AssertionError("The server never closed the table menu");
+            context.waitTick();
+        }
         world.getServer().runOnServer(server -> {
             var table = (ArchaeologistTableBlockEntity) player(server).level().getBlockEntity(pos);
             table.clearContent();
@@ -197,7 +203,17 @@ public final class ArchaeologyClientTest implements FabricClientGameTest {
             if (block.brush(level.getGameTime(), level, player, Direction.UP, player.getMainHandItem()))
                 throw new AssertionError("A plain brush must not uncover suspicious soul sand");
         });
-        context.waitFor(client -> client.gameMode.getPlayerMode() == GameType.SURVIVAL && client.player.getMainHandItem().is(Items.BRUSH));
+        try {
+            context.waitFor(client -> client.gameMode.getPlayerMode() == GameType.SURVIVAL && client.player.getMainHandItem().is(Items.BRUSH));
+        } catch (AssertionError e) {
+            String client = context.computeOnClient(c -> c.gameMode.getPlayerMode() + ", holds " + c.player.getMainHandItem()
+                + ", screen " + c.gui.screen() + ", menu " + c.player.containerMenu.getClass().getSimpleName());
+            String server = world.getServer().computeOnServer(s -> {
+                ServerPlayer p = player(s);
+                return p.gameMode() + ", holds " + p.getMainHandItem() + ", menu " + p.containerMenu.getClass().getSimpleName();
+            });
+            throw new AssertionError("Survival with a brush never reached the client. Client: " + client + "; server: " + server, e);
+        }
         context.waitTicks(4);
         context.takeScreenshot("brush-gate-message");
 
