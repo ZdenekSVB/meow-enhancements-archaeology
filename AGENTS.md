@@ -16,6 +16,10 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 - **Mixiny šetrně**: raději `@Inject`/`@ModifyReturnValue` než `@Overwrite`/`@Redirect`, aby se nepraly s jinými mody (ani cizími).
 - **Data bloků a předmětů** přes Fabric Data Attachment API / data komponenty, ne přes vlastní NBT hacky — přežijí odinstalaci modu bez rozbití světa.
 
+## Dokumentace funkcí
+
+`Dokumentace/funkce.md` (Standard 3.8): co mod umí, jak se chová s jinými mody a s ostatními Meow mody. Před změnou funkce si přečti její bod. Mění se ve stejném commitu jako kód.
+
 ## Kompatibilita s cizími mody
 
 Plán a stav jsou ve `Vydani/kompatibilita-plan.md`, pravidla ve Standardu 3.7.
