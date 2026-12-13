@@ -12,6 +12,9 @@
     ],
     "client": [
       "dev.meow.archaeology.client.MeowArchaeologyClient"
+    ],
+    "jei_mod_plugin": [
+      "dev.meow.archaeology.client.jei.ArchaeologyJeiPlugin"
     ]
   },
   "mixins": [
@@ -24,6 +27,7 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "meow_fletching": "*"
+    "meow_fletching": "*",
+    "jei": "*"
   }
 }

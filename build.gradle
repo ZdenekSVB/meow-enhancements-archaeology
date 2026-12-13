@@ -3,7 +3,7 @@ plugins {
 }
 
 // Verze MC / loaderu / Fabric API drž stejné jako ostatní Meow mody (viz AGENTS.md).
-version = '0.3.2+26.4'
+version = '0.4.0+26.4'
 group = 'dev.meow.archaeology'
 
 loom {
@@ -25,10 +25,28 @@ fabricApi {
     }
 }
 
+def jeiVersion = '32.3.0.7'
+
+repositories {
+    // JEI API (compile only) and JEI itself for the dev and test runs; the mod never requires JEI.
+    maven { url = 'https://maven.blamejared.com/' }
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
 dependencies {
     minecraft 'com.mojang:minecraft:26.4'
     implementation 'net.fabricmc:fabric-loader:0.20.1'
     implementation 'net.fabricmc.fabric-api:fabric-api:0.169.3+26.4'
+
+    compileOnly "mezz.jei:jei-26.4-common-api:${jeiVersion}"
+    compileOnly "mezz.jei:jei-26.4-fabric-api:${jeiVersion}"
+    gametestCompileOnly "mezz.jei:jei-26.4-common-api:${jeiVersion}"
+    // Modrinth version ids: version numbers alone can match a build for another Minecraft version.
+    localRuntime 'maven.modrinth:jei:iIwfHQAo'      // 32.3.0.7 for 26.4
+    localRuntime 'maven.modrinth:mezzconfig:2jLYB6UC' // 0.7.3 for 26.4
 }
 
 java {

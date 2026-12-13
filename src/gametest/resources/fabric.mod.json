@@ -12,7 +12,8 @@
       "dev.meow.archaeology.GameplayGameTest"
     ],
     "fabric-client-gametest": [
-      "dev.meow.archaeology.ArchaeologyClientTest"
+      "dev.meow.archaeology.ArchaeologyClientTest",
+      "dev.meow.archaeology.JeiClientTest"
     ]
   },
   "mixins": [

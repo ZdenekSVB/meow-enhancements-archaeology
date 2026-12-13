@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0+26.4 (alpha)
+
+- Just Enough Items support (optional, JEI 32.3 for 26.4). Three new pages:
+  - Cleaning Fragments: which brush cleans a fragment into which pieces, how long it takes, and that it wears the brush.
+  - Assembling Artifacts: 4 or 9 pieces for each of the ten artifacts.
+  - Archaeology Finds: every dig site (desert, ocean, trail ruins, Nether, End) with its suspicious block, the brushes that work and each find with its chance per block.
+- The arrows in the archaeologist's table open those pages, and JEI's "+" button moves fragments, brushes and pieces into the table.
+- Info pages for the brushes, the archaeologist's table and the Nether and End suspicious blocks.
+- Without JEI nothing changes.
+
 ## 0.3.2+26.4 (alpha)
 
 - Now for Minecraft 26.4 (Fabric API 0.169.3+26.4). Same content as 0.3.1.
