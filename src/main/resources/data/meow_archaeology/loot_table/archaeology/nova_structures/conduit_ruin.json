@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 880,
+          "quality": -20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "meow_archaeology:ocean_encrusted_fragment",
+          "weight": 120,
+          "quality": 2,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

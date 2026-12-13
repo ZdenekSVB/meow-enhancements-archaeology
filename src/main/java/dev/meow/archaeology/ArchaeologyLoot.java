@@ -1,6 +1,7 @@
 package dev.meow.archaeology;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -17,7 +18,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Every time a suspicious block decides what it hides, its own loot table rolls as usual. Then the matching
  * table of this mod rolls with the same parameters (luck, brush): {@code minecraft:archaeology/desert_pyramid}
  * is matched by {@code meow_archaeology:archaeology/desert_pyramid}, any other namespace by
- * {@code meow_archaeology:archaeology/<namespace>/<path>}. If it gives something, that replaces the original
+ * {@code meow_archaeology:archaeology/<namespace>/<path>}. Tables spelled {@code archaelogy/} (Dungeons and Taverns) are
+ * matched the same way. If it gives something, that replaces the original
  * find; most rolls hit its {@code minecraft:empty} entry and the original find stays. Vanilla tables are never
  * rewritten, so what other mods and datapacks add to them still drops.
  */
@@ -25,11 +27,17 @@ public final class ArchaeologyLoot {
     private ArchaeologyLoot() {
     }
 
+    /** Folders of suspicious-block tables; Dungeons and Taverns keeps its own in a misspelled one. */
+    private static final List<String> FOLDERS = List.of("archaeology/", "archaelogy/");
+
     public static @Nullable ResourceKey<LootTable> extraTable(ResourceKey<LootTable> original) {
         Identifier id = original.identifier();
-        if (id.getNamespace().equals(MeowArchaeology.MOD_ID) || !id.getPath().startsWith("archaeology/")) return null;
-        String path = id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE) ? id.getPath()
-            : "archaeology/" + id.getNamespace() + "/" + id.getPath().substring("archaeology/".length());
+        if (id.getNamespace().equals(MeowArchaeology.MOD_ID)) return null;
+        String folder = FOLDERS.stream().filter(id.getPath()::startsWith).findFirst().orElse(null);
+        if (folder == null) return null;
+        String rest = id.getPath().substring(folder.length());
+        String path = id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE) ? "archaeology/" + rest
+            : "archaeology/" + id.getNamespace() + "/" + rest;
         return ResourceKey.create(Registries.LOOT_TABLE, MeowArchaeology.id(path));
     }
 

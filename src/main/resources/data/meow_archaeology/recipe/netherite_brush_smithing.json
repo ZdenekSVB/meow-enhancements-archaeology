@@ -2,7 +2,7 @@
   "type": "minecraft:smithing_transform",
   "template": "minecraft:netherite_upgrade_smithing_template",
   "base": "meow_archaeology:diamond_brush",
-  "addition": "#minecraft:netherite_tool_materials",
+  "addition": "#meow_archaeology:netherite_brush_materials",
   "result": {
     "id": "meow_archaeology:netherite_brush"
   }

@@ -22,6 +22,10 @@ Plán a stav jsou ve `Vydani/kompatibilita-plan.md`, pravidla ve Standardu 3.7.
 - JEI je v `client/jei`, Jade a WTHIT v `compat/` (serverová data a řádky) a `client/compat/JadeClientPlugin`.
 - Obsah archeologického stolu klient nezná, proto ho posílá server přes data provider Jade nebo WTHIT (Standard 3.7, odkud berou Jade a WTHIT data).
 - Dílna a další místa, kde se štětec přijímá, ho poznávají podle tagu `meow_archaeology:brushes`, ne podle třídy. Tag obsahuje i `#c:tools/brush`.
+- Mapy (Xaero, JourneyMap) jsou v `client/compat/MapMarkers`. Server posílá payload `site_found` ze `site/SiteMarkers`. Druh naleziště se bere z mapy tabulek v `SiteMarkers`: každá nová tabulka v `loot_table/archaeology` tam musí přibýt, hlídá to test `PopularModsGameTest`.
+- Tabulky cizích staveb mají cestu `archaeology/<namespace>/<cesta>`. Dungeons and Taverns píše složku `archaelogy/` s překlepem a `ArchaeologyLoot` ji bere taky.
+- Výjimka z pravidla o vanilla souborech: `data/minecraft/tags/worldgen/biome/has_structure/desert_pyramid.json` (`replace: false`, jen přidává `#c:is_desert`). Jinak se pyramida do modových pouští dostat nedá.
+- Testy běží s oblíbenými mody z Modrinth mavenu (`popularMods` v `build.gradle`). Klientské mody se ze serverového testu vyřazují přes `clientOnlyMods`. Formations je mimo, protože na 26.4 padá.
 
 ## Archeologické loot tabulky
 

@@ -62,7 +62,14 @@ public final class ArchaeologyConfig {
             Gameplay::of);
     }
 
+    /** Settings of this game only; servers never change them. */
+    public static final class Client {
+        /** A found dig site becomes a point in Xaero's Minimap or JourneyMap. */
+        public boolean mapMarkers = true;
+    }
+
     public Gameplay gameplay = new Gameplay();
+    public Client client = new Client();
 
     private static ArchaeologyConfig local = new ArchaeologyConfig();
     private static Gameplay remote;
@@ -94,6 +101,7 @@ public final class ArchaeologyConfig {
             }
         }
         if (local.gameplay == null) local.gameplay = new Gameplay();
+        if (local.client == null) local.client = new Client();
         local.gameplay.clamp();
     }
 

@@ -19,6 +19,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
@@ -27,6 +28,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
+import net.minecraft.world.level.storage.loot.LootTable;
 
 /** Compatibility with other mods: c:tools/brush, the settings, and the Jade / WTHIT lines. */
 public final class CompatGameTest {
@@ -116,15 +118,52 @@ public final class CompatGameTest {
             for (int stroke = 0; stroke < 12 && !done; stroke++)
                 done = entity.brush(time + stroke * 10L, test.getLevel(), player, Direction.UP, new ItemStack(Items.BRUSH));
             test.assertTrue(done, "with the setting off, a plain brush uncovers Nether finds");
-            test.assertTrue(SuspiciousTooltip.lines(OtherworldSites.SUSPICIOUS_SOUL_SAND.defaultBlockState(), test.getLevel()).isEmpty(),
-                "no netherite line while the setting is off");
+            var data = new CompoundTag();
+            SuspiciousTooltip.write(data, entity);
+            test.assertTrue(SuspiciousTooltip.lines(data).isEmpty(), "no netherite line while the setting is off");
         });
-        var line = SuspiciousTooltip.lines(OtherworldSites.SUSPICIOUS_END_STONE.defaultBlockState(), test.getLevel());
+        var line = suspiciousLines(test, OtherworldSites.SUSPICIOUS_END_STONE, null);
         test.assertTrue(line.size() == 1 && key(line.get(0)).equals("meow_archaeology.tooltip.needs_netherite_brush")
             && line.get(0).getStyle().getColor().equals(net.minecraft.network.chat.TextColor.fromLegacyFormat(ChatFormatting.GRAY)),
             "suspicious end stone says it needs a netherite brush: " + line);
-        test.assertTrue(SuspiciousTooltip.lines(Blocks.SUSPICIOUS_SAND.defaultBlockState(), test.getLevel()).isEmpty(),
+        test.assertTrue(suspiciousLines(test, Blocks.SUSPICIOUS_GRAVEL, OtherworldSites.NETHER_GRAVEL).size() == 1,
+            "suspicious gravel of a Nether site needs a netherite brush");
+        test.assertTrue(suspiciousLines(test, Blocks.SUSPICIOUS_SAND, table("minecraft", "archaeology/desert_pyramid")).isEmpty(),
             "overworld suspicious sand needs no special brush");
+        test.assertTrue(suspiciousLines(test, Blocks.SUSPICIOUS_SAND, table("mes", "archaeology/end_sand")).isEmpty(),
+            "suspicious sand of another mod's End structure needs no special brush");
+        test.succeed();
+    }
+
+    private static List<Component> suspiciousLines(GameTestHelper test, net.minecraft.world.level.block.Block block,
+                                                   @org.jspecify.annotations.Nullable ResourceKey<LootTable> lootTable) {
+        test.setBlock(SPOT.below(), Blocks.STONE);
+        test.setBlock(SPOT, block);
+        var entity = test.getBlockEntity(SPOT, BrushableBlockEntity.class);
+        if (lootTable != null) entity.setLootTable(lootTable, 5L);
+        var data = new CompoundTag();
+        SuspiciousTooltip.write(data, entity);
+        return SuspiciousTooltip.lines(data);
+    }
+
+    private static ResourceKey<LootTable> table(String namespace, String path) {
+        return ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(namespace, path));
+    }
+
+    /** Advanced Netherite: its netherite ingots upgrade and repair the netherite brush like the vanilla ingot. */
+    @GameTest
+    public void advancedNetheriteIngotsMakeNetheriteBrushes(GameTestHelper test) {
+        ItemStack brush = new ItemStack(MeowArchaeology.BRUSHES.get(BrushTier.NETHERITE));
+        test.assertTrue(new ItemStack(Items.NETHERITE_INGOT).is(ArchaeologyTags.NETHERITE_BRUSH_MATERIALS), "netherite ingot is a material");
+        test.assertTrue(brush.isValidRepairItem(new ItemStack(Items.NETHERITE_INGOT)), "netherite ingot repairs the brush");
+        test.assertFalse(brush.isValidRepairItem(new ItemStack(Items.DIAMOND)), "diamond does not repair the netherite brush");
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("advancednetherite")) {
+            for (String name : new String[] {"netherite_iron_ingot", "netherite_gold_ingot", "netherite_emerald_ingot", "netherite_diamond_ingot"}) {
+                var ingot = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("advancednetherite", name)));
+                test.assertTrue(!ingot.isEmpty() && ingot.is(ArchaeologyTags.NETHERITE_BRUSH_MATERIALS) && brush.isValidRepairItem(ingot),
+                    "Advanced Netherite " + name + " must work like netherite");
+            }
+        }
         test.succeed();
     }
 

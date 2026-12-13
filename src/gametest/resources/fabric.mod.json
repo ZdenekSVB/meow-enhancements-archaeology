@@ -13,15 +13,22 @@
       "dev.meow.archaeology.ArtifactGameTest",
       "dev.meow.archaeology.OtherworldSitesGameTest",
       "dev.meow.archaeology.GameplayGameTest",
-      "dev.meow.archaeology.CompatGameTest"
+      "dev.meow.archaeology.CompatGameTest",
+      "dev.meow.archaeology.PopularModsGameTest"
     ],
     "fabric-client-gametest": [
       "dev.meow.archaeology.ArchaeologyClientTest",
       "dev.meow.archaeology.JeiClientTest",
       "dev.meow.archaeology.CompatClientTest"
+    ],
+    "lambdynlights:initializer": [
+      "dev.meow.archaeology.CompatClientTest$LightCatcher"
     ]
   },
   "mixins": [
-    {"config": "meow_archaeology_test.mixins.json", "environment": "client"}
+    {
+      "config": "meow_archaeology_test.mixins.json",
+      "environment": "client"
+    }
   ]
 }

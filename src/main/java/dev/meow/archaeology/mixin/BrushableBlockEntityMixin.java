@@ -9,6 +9,8 @@ import dev.meow.archaeology.ArchaeologyConfig;
 import dev.meow.archaeology.ArchaeologyLoot;
 import dev.meow.archaeology.ArchaeologyTags;
 import dev.meow.archaeology.site.OtherworldSites;
+import dev.meow.archaeology.site.OtherworldlyBrushable;
+import dev.meow.archaeology.site.SiteMarkers;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -29,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BrushableBlockEntity.class)
-abstract class BrushableBlockEntityMixin {
+abstract class BrushableBlockEntityMixin implements OtherworldlyBrushable {
     @Shadow
     private @Nullable ResourceKey<LootTable> lootTable;
 
@@ -37,9 +39,7 @@ abstract class BrushableBlockEntityMixin {
     @Inject(method = "brush", at = @At("HEAD"), cancellable = true)
     private void meow_archaeology$requireOtherworldlyBrush(long gameTime, ServerLevel level, LivingEntity user, Direction direction,
                                                           ItemStack brush, CallbackInfoReturnable<Boolean> cir) {
-        if (!ArchaeologyConfig.gameplay().otherworldlyBrush) return;
-        if (!((BlockEntity) (Object) this).getBlockState().is(ArchaeologyTags.NEEDS_OTHERWORLDLY_BRUSH)
-            && !OtherworldSites.isOtherworldly(lootTable)) return;
+        if (!ArchaeologyConfig.gameplay().otherworldlyBrush || !meow_archaeology$needsOtherworldlyBrush()) return;
         if (brush.is(ArchaeologyTags.OTHERWORLDLY_BRUSHES)) return;
         if (user instanceof Player player) {
             player.sendOverlayMessage(Component.translatable("message.meow_archaeology.needs_otherworldly_brush"));
@@ -47,12 +47,20 @@ abstract class BrushableBlockEntityMixin {
         cir.setReturnValue(false);
     }
 
+    @Override
+    public boolean meow_archaeology$needsOtherworldlyBrush() {
+        return ((BlockEntity) (Object) this).getBlockState().is(ArchaeologyTags.NEEDS_OTHERWORLDLY_BRUSH)
+            || OtherworldSites.isOtherworldly(lootTable);
+    }
+
     /** Rolls this mod's extra finds right after the block's own loot table; see {@link ArchaeologyLoot}. */
     @WrapOperation(method = "unpackLootTable", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/storage/loot/LootTable;getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;J)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;"))
     private ObjectArrayList<ItemStack> meow_archaeology$extraFinds(LootTable table, LootParams params, long seed,
                                                                    Operation<ObjectArrayList<ItemStack>> original,
-                                                                   @Local(argsOnly = true) ServerLevel level) {
+                                                                   @Local(argsOnly = true) ServerLevel level,
+                                                                   @Local(argsOnly = true) LivingEntity user) {
+        SiteMarkers.found(user, level, ((BlockEntity) (Object) this).getBlockPos(), lootTable);
         ObjectArrayList<ItemStack> loot = original.call(table, params, seed);
         ObjectArrayList<ItemStack> extra = ArchaeologyLoot.extraFinds(level, lootTable, params, seed);
         return extra.isEmpty() ? loot : extra;

@@ -3,7 +3,7 @@ plugins {
 }
 
 // Verze MC / loaderu / Fabric API drž stejné jako ostatní Meow mody (viz AGENTS.md).
-version = '0.5.0+26.4'
+version = '0.6.0+26.4'
 group = 'dev.meow.archaeology'
 
 loom {
@@ -33,11 +33,52 @@ repositories {
     // Cloth Config (shipped inside the mod) and Mod Menu (compile only).
     maven { url = 'https://maven.shedaniel.me/' ; content { includeGroup 'me.shedaniel.cloth'; includeGroup 'me.shedaniel' } }
     maven { url = 'https://maven.terraformersmc.com/releases/' ; content { includeGroup 'com.terraformersmc' } }
+    // LambDynamicLights API, for the client test only.
+    maven { url = 'https://maven.gegy.dev/releases/' ; content { includeGroup 'dev.lambdaurora.lambdynamiclights'; includeGroupByRegex 'dev\\.yumi.*' } }
     exclusiveContent {
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
 }
+
+// Modrinth slug (or project id) : version id. Client-only ones are left out of the server game test (see clientOnlyMods).
+ext.popularMods = [
+    'dungeons-and-taverns': 'SeFWyzVX',          // 6.2.0
+    '1oUDhxuy': '1yvaBW8b',                    // Moog's Structure Lib 4.1.1
+    'mes-moogs-end-structures': 'dhC9IOqq',      // 2.2.1
+    'moogs-voyager-structures': 'HR51fyq3',      // 5.2.1
+    'mss-moogs-soaring-structures': 'VQMcnp1s',  // 2.3.1
+    // Formations is left out: 1.0.4 for 26.4 stops every world from loading with Fabric API 0.169.3 (its command
+    // uses an unsupported permission check), and its Nether and Overworld add-ons listed for 26.4 are 1.21 builds.
+    'villages-and-pillages': 'MuwGtAMq',         // 2.0.0
+    'totw-modded': 'GyUaTtMi',                   // 1.2.0
+    'biomes-o-plenty': 'Gk4Mf9ak',               // 26.3.0.0.31
+    'kkmrDlKT': 'H1lq3W61',                    // TerraBlender, for Biomes O' Plenty
+    's3dmwKy5': 'O9DgdnTS',                    // GlitchCore, for Biomes O' Plenty
+    'ecologics': 'PT62PeL1',                     // 2.8.0
+    'advanced-netherite': 'N4yQHh5t',            // 2.4.5
+    'lithium': 'TeGISspc',                       // 0.27.0
+    'ferrite-core': 'd5ddUdiB',                  // 9.0.0
+    'c2me-fabric': '2OBXCS1e',                   // 0.4.2-alpha.0.159
+    'controlify': '1u3hz6Zk',                    // 4.1.0
+    '1eAoo2KR': 'f3Fh91cl',                    // YACL 3.9.12, for Controlify
+    'xaeros-minimap': 'w99BTmsz',                // 26.6.3
+    'xaeros-world-map': 'sWIT96Fv',              // 1.47.4
+    'journeymap': 'MOhBeStD',                    // 6.0.12
+    'sodium': 'Q5eO2uNw',                        // 0.9.4
+    'iris': 'ZPKMScvh',                          // 1.12.4
+    'sodium-extra': 'ay38rG5p',                  // 0.9.9
+    'lambdynamiclights': 'eqaJwZxq',             // 4.14.0
+    'entityculling': 'kPeEL9g4',                 // 1.12.3
+    'immediatelyfast': 'VMPIPJjH',               // 1.18.0
+    'moreculling': 'cBIRPdu5',                   // 1.10.0-beta.1
+    'particle-core': 'f2pDMBas',                 // 0.3.3
+    'hYykXjDp': 'y3gu5Fw4',                    // Fzzy Config 0.7.7, for Particle Core
+    'Ha28R6CL': '5gm6MHc3',                    // Fabric Language Kotlin 1.14.4, for Particle Core
+]
+ext.clientOnlyMods = ['controlify', '1eAoo2KR', 'xaeros-minimap', 'xaeros-world-map', 'journeymap', 'sodium', 'iris',
+    'sodium-extra', 'lambdynamiclights', 'entityculling', 'immediatelyfast', 'moreculling', 'particle-core', 'hYykXjDp',
+    'Ha28R6CL']
 
 dependencies {
     minecraft 'com.mojang:minecraft:26.4'
@@ -66,10 +107,27 @@ dependencies {
     gametestRuntimeOnly 'maven.modrinth:wthit:fabric-22.1.0'
     gametestRuntimeOnly 'maven.modrinth:badpackets:fabric-0.13.0'
     gametestRuntimeOnly 'com.terraformersmc:modmenu:22.0.0-rc.1'
+
+    // Maps: Xaero's Minimap has no API jar, JourneyMap has one. Points are added only when the mod is installed.
+    clientCompileOnly 'maven.modrinth:xaeros-minimap:fabric-26.4-26.6.3'
+    clientCompileOnly 'info.journeymap:journeymap-api-fabric:26.4-2.0.0'
+
+    // Popular mods of the test instance (Standard 3.7): the tests run with them, the mod never requires them.
+    // Modrinth version ids for 26.4 Fabric; the comments give the version.
+    gametestCompileOnly 'dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.14.0+26.4'
+    for (mod in popularMods) gametestRuntimeOnly "maven.modrinth:${mod.key}:${mod.value}"
 }
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// The server game test runs without client-only mods (they need a window or crash a dedicated server).
+tasks.named('runGameTest') {
+    classpath = classpath.filter { file ->
+        def path = file.path.replace('\\', '/')
+        !clientOnlyMods.any { path.contains("/maven.modrinth/${it}/") }
+    }
 }
 
 // Client tests run in a hidden window (see HiddenWindowMixin) and without sound.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0+26.4 (alpha)
+
+- Map points (optional): with Xaero's Minimap (also shown on Xaero's World Map) or JourneyMap, a dig site becomes a point on the map when you start brushing one of its blocks. Each kind of site has its own name and colour, and one ruin gets one point. You can turn this off in the settings.
+- Dungeons and Taverns and Moog's End Structures: their suspicious sand and gravel can now hold encrusted fragments too (desert, ocean, ruins and End fragments, depending on the place).
+- Biomes O' Plenty: desert pyramids and desert wells also generate in its deserts (any biome tagged c:is_desert), and End dig sites appear in every End biome except the central island.
+- Advanced Netherite: its netherite ingots upgrade a diamond brush to a netherite one and repair it.
+- LambDynamicLights: the Pilgrim's Lantern lights up when held.
+- Jade and WTHIT: the "netherite brush needed" line now comes from the server, so suspicious blocks that other mods place in the End are no longer marked by mistake.
+- Tested together with Controlify, Sodium, Iris, Sodium Extra, Entity Culling, ImmediatelyFast, FerriteCore, Lithium, MoreCulling, C2ME and Particle Core.
+
 ## 0.5.0+26.4 (alpha)
 
 - Jade and WTHIT (optional): looking at the archaeologist's table shows how far the cleaning is and the artifact being put together (or that it is ready). Suspicious blocks of the Nether and the End say that only a netherite brush uncovers them.

@@ -41,7 +41,9 @@ public final class MeowArchaeology implements ModInitializer {
         for (BrushTier tier : BrushTier.values()) {
             Identifier id = id(tier.name);
             Item.Properties properties = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))
-                .durability(tier.durability).repairable(tier.repairItem).dispensed(DispenseBehaviorIds.BRUSH);
+                .durability(tier.durability).dispensed(DispenseBehaviorIds.BRUSH);
+            if (tier == BrushTier.NETHERITE) properties.repairable(ArchaeologyTags.NETHERITE_BRUSH_MATERIALS);
+            else properties.repairable(tier.repairItem);
             if (tier.otherworldly) properties.fireResistant();
             if (tier.luck != 0) {
                 properties.attributes(ItemAttributeModifiers.builder()
@@ -62,6 +64,8 @@ public final class MeowArchaeology implements ModInitializer {
             ServerPlayNetworking.send(handler.player, new ArchaeologyConfig.Sync(ArchaeologyConfig.local().gameplay)));
         ArchaeologyContent.initialize();
         dev.meow.archaeology.site.OtherworldSites.initialize();
+        dev.meow.archaeology.site.ModdedBiomeSites.initialize();
+        dev.meow.archaeology.site.SiteMarkers.initialize();
         dev.meow.archaeology.compat.FletchingCompat.initialize();
         dev.meow.archaeology.artifact.ArtifactAbilities.initialize();
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries ->

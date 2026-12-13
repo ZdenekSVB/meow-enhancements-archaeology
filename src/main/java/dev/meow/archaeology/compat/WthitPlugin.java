@@ -14,12 +14,14 @@ import mcp.mobius.waila.api.ITooltip;
 import mcp.mobius.waila.api.IWailaClientPlugin;
 import mcp.mobius.waila.api.IWailaCommonPlugin;
 import net.minecraft.world.level.block.BrushableBlock;
+import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 
 /** WTHIT (listed in waila_plugins.json): the same lines as in Jade. */
 public final class WthitPlugin implements IWailaCommonPlugin, IWailaClientPlugin {
     @Override
     public void register(ICommonRegistrar registrar) {
         registrar.blockData(TableData.INSTANCE, ArchaeologistTableBlockEntity.class, 1000);
+        registrar.blockData(SuspiciousData.INSTANCE, BrushableBlockEntity.class, 1000);
     }
 
     @Override
@@ -37,6 +39,15 @@ public final class WthitPlugin implements IWailaCommonPlugin, IWailaClientPlugin
         }
     }
 
+    enum SuspiciousData implements IDataProvider<BrushableBlockEntity> {
+        INSTANCE;
+
+        @Override
+        public void appendData(IDataWriter data, IServerAccessor<BrushableBlockEntity> accessor, IPluginConfig config) {
+            SuspiciousTooltip.write(data.raw(), accessor.getTarget());
+        }
+    }
+
     enum Table implements IBlockComponentProvider {
         INSTANCE;
 
@@ -51,7 +62,7 @@ public final class WthitPlugin implements IWailaCommonPlugin, IWailaClientPlugin
 
         @Override
         public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
-            SuspiciousTooltip.lines(accessor.getBlockState(), accessor.getLevel()).forEach(tooltip::addLine);
+            SuspiciousTooltip.lines(accessor.getData().raw()).forEach(tooltip::addLine);
         }
     }
 }

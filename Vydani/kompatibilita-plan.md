@@ -21,12 +21,28 @@ Stav k 13. 12. 2026. Pravidla pro celou sérii (výběr `SERIE S1-A … S7-B`) j
   - Dávkovač se v 26.4 řídí chováním, které má štětec ve vlastních datech. Štětce z jiných modů si ho nesou samy a tento mod na to nesahá.
   - Úlomky, kusy, artefakty ani bloky do žádného existujícího tagu `c:` nepatří.
 
-## Čeká na rozhodnutí
-
-| Bod | Co by se udělalo |
-|---|---|
-| Dungeons and Taverns | Naše úlomky a poklady do jeho archeologických tabulek (přestavěné pouštní a džunglové chrámy). Mod pro 26.4 vyšel. |
-| Sodium, Iris, LambDynamicLights | Klientský test s nimi. Mod nemá vlastní renderery entit, test by hlídal hlavně GUI dílny. |
+- **0.6.0: oblíbené mody (výběr `POP P1-A … P13-A`).**
+  - **P4 stavby:** podezřelé bloky mají jen Dungeons and Taverns a Moog's End Structures. Úlomky se tam teď najdou:
+    - D&T: tabulky `archaelogy/` (s překlepem) pro ruiny, džunglové ruiny, kryptu, toxické doupě, jeskynní komnatu, osamělý strom, ruiny s kondutem a pouštní ruiny;
+    - Moog's End: `mes:archaeology/end_sand` dává úlomky Endu bez netheritového štětce.
+    - Moog's Voyager a Soaring, Formations, Villages and Pillages a Towers of the Wild podezřelé bloky s tabulkou nemají. Pro Archeologii tam nic není.
+    - **Formations nejde s 26.4 spustit:**
+      - Formations 1.0.4 s Fabric API 0.169.3 nenačte žádný svět (`Unsupported predicate … FormationsCommand`). Navíc potřebuje SuperMartijn642's Core Lib, který v závislostech neuvádí.
+      - Formations Nether a Overworld jsou pro 26.4 uvedené omylem: jsou postavené pro 1.21 a spadnou při startu (`net/minecraft/class_1935`).
+      - V testech proto nejsou a do testovací instance zatím nepatří.
+  - **P12 biomy:**
+    - pouštní pyramidy a studny se objeví i v pouštích Biomes O' Plenty (dryland, lush desert; tag `c:is_desert`);
+    - naleziště Endu jsou ve všech biomech Endu kromě středního ostrova, tedy i v těch z BOP;
+    - Nether a ruiny stezky už BOP pokrývá samo.
+    - Ecologics vlastní biomy nemá.
+  - **P6 Advanced Netherite:** jeho čtyři netheritové ingoty vylepší diamantový štětec na netheritový a opraví ho (tag `meow_archaeology:netherite_brush_materials`). Vlastní štětce tento mod nemá.
+  - **P3 mapy:** když hráč začne ometat blok naleziště, přidá se bod do Xaero's Minimap (vidí ho i World Map) a do JourneyMap.
+    - Bod nese druh naleziště a barvu; blízké bloky jedné stavby dají jen jeden bod.
+    - Dá se vypnout v nastavení (Tento počítač).
+    - Xaero nemá veřejné API, používají se jeho vnitřní třídy. Při chybě se bod jen nepřidá.
+  - **P8 Controlify:** dílna je běžná obrazovka se sloty, Controlify ji ovládá sám. Vlastní kód není potřeba.
+  - **P10 optimalizace:** poutnická lucerna svítí v ruce s LambDynamicLights. Klientský test běží se všemi mody z výběru: Sodium, Iris, Sodium Extra, Entity Culling, ImmediatelyFast, FerriteCore, Lithium, MoreCulling, C2ME a Particle Core. ModernFix pro 26.4 nevyšel.
+  - Řádek Jade/WTHIT o netheritovém štětci teď posílá server. Písek Moog's End v Endu ho proto nedostane omylem.
 
 ## Možná později
 
@@ -39,4 +55,6 @@ Mody, které pro 26.4 Fabric zatím nevyšly (ověřeno 13. 12. 2026). Dopředu 
 | Accessories (Trinkets) | Artefakt jako amulet na krk. Patří do společného rozpisu slotů série (S5-A), aby se mody nepraly o místa. |
 | Patchouli | Příručka archeologa, jen pokud nestačí JEI a info stránky. |
 | YUNG's Better Desert Temples / Better Jungle Temples | Úlomky do jejich podezřelého písku, stejně jako u Dungeons and Taverns. |
+| ModernFix | Jen do klientského testu (P10), až vyjde pro 26.4. |
+| Naleziště Dungeons and Taverns v JEI | Stránka Archeologické nálezy zatím ukazuje jen vanilla naleziště a Nether a End. |
 | Just Enough Resources, EMI Loot | Nálezy nalezišť v seznamu receptů (u JEI to už dělá vlastní stránka Archeologické nálezy). |

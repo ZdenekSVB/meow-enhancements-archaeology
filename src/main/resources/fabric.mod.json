@@ -22,6 +22,9 @@
     ],
     "modmenu": [
       "dev.meow.archaeology.client.ArchaeologyModMenu"
+    ],
+    "journeymap": [
+      "dev.meow.archaeology.client.compat.JourneyMapWaypoints"
     ]
   },
   "mixins": [
@@ -39,6 +42,14 @@
     "jei": "*",
     "jade": "*",
     "wthit": "*",
-    "modmenu": "*"
+    "modmenu": "*",
+    "xaerominimap": "*",
+    "journeymap": "*",
+    "lambdynamiclights": "*",
+    "controlify": "*",
+    "advancednetherite": "*",
+    "biomesoplenty": "*",
+    "mes": "*",
+    "mr_dungeons_andtaverns": "*"
   }
 }

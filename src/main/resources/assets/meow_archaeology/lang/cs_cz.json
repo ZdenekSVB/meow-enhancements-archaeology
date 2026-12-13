@@ -114,7 +114,7 @@
   "meow_archaeology.tooltip.needs_netherite_brush": "Odkryje jen netheritový štětec",
   "meow_archaeology.tooltip.speed_off": "Rychlost vypnutá v nastavení",
   "config.jade.plugin_meow_archaeology.table": "Archeologický stůl",
-  "config.jade.plugin_meow_archaeology.suspicious_block": "Podezřelé bloky z Netheru a Endu",
+  "config.jade.plugin_meow_archaeology.suspicious_block": "Podezřelé bloky pro netheritový štětec",
   "meow_archaeology.settings.open": "Archeologie…",
   "meow_archaeology.config.title": "Meow Enhancements — Archeologie",
   "meow_archaeology.config.gameplay": "Hratelnost",
@@ -129,5 +129,14 @@
   "meow_archaeology.config.fast_brushes": "Rychlý zlatý štětec",
   "meow_archaeology.config.fast_brushes.tip": "Zlatý štětec ometá a čistí dvakrát rychleji. Vypnutý pracuje stejně rychle jako obyčejný.",
   "meow_archaeology.config.otherworldly_brush": "Nether a End jen netheritovým štětcem",
-  "meow_archaeology.config.otherworldly_brush.tip": "Naleziště v Netheru a Endu odkryje jen netheritový štětec. Vypnuté je odkryje každý štětec."
+  "meow_archaeology.config.otherworldly_brush.tip": "Naleziště v Netheru a Endu odkryje jen netheritový štětec. Vypnuté je odkryje každý štětec.",
+  "meow_archaeology.map.site": "Naleziště",
+  "meow_archaeology.map.site.desert": "Pouštní naleziště",
+  "meow_archaeology.map.site.ocean": "Mořské naleziště",
+  "meow_archaeology.map.site.trail": "Naleziště ruin",
+  "meow_archaeology.map.site.nether": "Naleziště v Netheru",
+  "meow_archaeology.map.site.end": "Naleziště v Endu",
+  "meow_archaeology.config.client": "Tento počítač",
+  "meow_archaeology.config.map_markers": "Naleziště na mapě",
+  "meow_archaeology.config.map_markers.tip": "Když začneš ometat podezřelý blok naleziště, přidá se bod do Xaero's Minimap nebo JourneyMap. Platí jen s jedním z těch modů."
 }

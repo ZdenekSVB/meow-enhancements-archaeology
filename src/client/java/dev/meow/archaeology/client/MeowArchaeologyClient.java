@@ -18,5 +18,6 @@ public final class MeowArchaeologyClient implements ClientModInitializer {
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, ResourceKey.create(ClientRegistries.MENU_SCREEN,
             Objects.requireNonNull(BuiltInRegistries.MENU.getKey(ArchaeologyContent.TABLE_MENU))), screen);
         ArchaeologySettings.initialize();
+        dev.meow.archaeology.client.compat.MapMarkers.initialize();
     }
 }

@@ -129,5 +129,14 @@
   "meow_archaeology.config.fast_brushes": "Fast golden brush",
   "meow_archaeology.config.fast_brushes.tip": "The golden brush brushes and cleans twice as fast. Turned off, it works as fast as a plain brush.",
   "meow_archaeology.config.otherworldly_brush": "Nether and End need a netherite brush",
-  "meow_archaeology.config.otherworldly_brush.tip": "Only a netherite brush uncovers Nether and End dig sites. Turned off, any brush does."
+  "meow_archaeology.config.otherworldly_brush.tip": "Only a netherite brush uncovers Nether and End dig sites. Turned off, any brush does.",
+  "meow_archaeology.map.site": "Dig site",
+  "meow_archaeology.map.site.desert": "Desert dig site",
+  "meow_archaeology.map.site.ocean": "Ocean dig site",
+  "meow_archaeology.map.site.trail": "Ruins dig site",
+  "meow_archaeology.map.site.nether": "Nether dig site",
+  "meow_archaeology.map.site.end": "End dig site",
+  "meow_archaeology.config.client": "This computer",
+  "meow_archaeology.config.map_markers": "Dig sites on the map",
+  "meow_archaeology.config.map_markers.tip": "When you start brushing a suspicious block of a dig site, a point is added to Xaero's Minimap or JourneyMap. Only with one of those mods."
 }

@@ -13,7 +13,7 @@ import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
-/** Jade (entry point "jade"), client half: the lines under the archaeologist's table and Nether and End suspicious blocks. */
+/** Jade (entry point "jade"), client half: the lines under the archaeologist's table and suspicious blocks that need a netherite brush. */
 public final class JadeClientPlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
@@ -40,7 +40,7 @@ public final class JadeClientPlugin implements IWailaPlugin {
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-            SuspiciousTooltip.lines(accessor.getBlockState(), accessor.getLevel()).forEach(tooltip::add);
+            SuspiciousTooltip.lines(accessor.getServerData()).forEach(tooltip::add);
         }
 
         @Override

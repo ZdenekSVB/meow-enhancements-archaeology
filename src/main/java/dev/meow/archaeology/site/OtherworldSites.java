@@ -8,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biomes;
@@ -53,8 +54,10 @@ public final class OtherworldSites {
         GenerationStep.Decoration step = GenerationStep.Decoration.TOP_LAYER_MODIFICATION;
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), step, placed("soul_sand_valley_site"));
         BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), step, placed("nether_gravel_site"));
-        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS, Biomes.END_BARRENS,
-            Biomes.SMALL_END_ISLANDS), step, placed("outer_end_site"));
+        // Every End biome (#minecraft:is_end) but the central island, so End biomes of other mods (Biomes O' Plenty) get
+        // sites too. The tag, not the dimension's biome source, so it does not depend on how the world was set up.
+        BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_END).and(BiomeSelectors.excludeByKey(Biomes.THE_END)), step,
+            placed("outer_end_site"));
     }
 
     /** Whether this loot table belongs to a Nether or End site, so the block needs an otherworldly brush. */

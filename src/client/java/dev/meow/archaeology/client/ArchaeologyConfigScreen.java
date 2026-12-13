@@ -42,6 +42,13 @@ public final class ArchaeologyConfigScreen {
         play.addEntry(entries.startBooleanToggle(text("otherworldly_brush"), game.otherworldlyBrush)
             .setDefaultValue(g.otherworldlyBrush).setTooltip(text("otherworldly_brush.tip"))
             .setSaveConsumer(v -> game.otherworldlyBrush = v).build());
+
+        var own = ArchaeologyConfig.local().client;
+        var c = new ArchaeologyConfig.Client();
+        ConfigCategory client = builder.getOrCreateCategory(text("client"));
+        client.addEntry(entries.startBooleanToggle(text("map_markers"), own.mapMarkers)
+            .setDefaultValue(c.mapMarkers).setTooltip(text("map_markers.tip"))
+            .setSaveConsumer(v -> own.mapMarkers = v).build());
         return builder.build();
     }
 

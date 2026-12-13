@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:netherite_tool_materials",
+    {"id": "#advancednetherite:netherite_ingots", "required": false}
+  ]
+}

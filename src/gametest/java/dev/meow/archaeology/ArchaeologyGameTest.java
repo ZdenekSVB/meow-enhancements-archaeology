@@ -6,6 +6,8 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -31,6 +33,37 @@ public final class ArchaeologyGameTest {
             var extra = ArchaeologyLoot.extraTable(site);
             test.assertTrue(extra != null && registries.getLootTable(extra) != LootTable.EMPTY, "missing extra finds for " + site.identifier());
         }
+        test.succeed();
+    }
+
+    /** Dungeons and Taverns (spelled "archaelogy") and Moog's End Structures: their suspicious blocks find our fragments too. */
+    @GameTest
+    public void extraFindTablesForStructureMods(GameTestHelper test) {
+        var registries = test.getLevel().getServer().reloadableRegistries();
+        String[][] sites = {
+            {"minecraft:archaelogy/ruins", "meow_archaeology:archaeology/ruins", "trail"},
+            {"minecraft:archaelogy/jungle_ruins", "meow_archaeology:archaeology/jungle_ruins", "trail"},
+            {"nova_structures:archaelogy/archeology_toxic", "meow_archaeology:archaeology/nova_structures/archeology_toxic", "trail"},
+            {"nova_structures:archaelogy/cave_chamber", "meow_archaeology:archaeology/nova_structures/cave_chamber", "trail"},
+            {"nova_structures:archaelogy/crypt", "meow_archaeology:archaeology/nova_structures/crypt", "trail"},
+            {"nova_structures:archaelogy/solitary_tree", "meow_archaeology:archaeology/nova_structures/solitary_tree", "trail"},
+            {"nova_structures:archaelogy/conduit_ruin", "meow_archaeology:archaeology/nova_structures/conduit_ruin", "ocean"},
+            {"nova_structures:archaelogy/conduit_ruin_treasure", "meow_archaeology:archaeology/nova_structures/conduit_ruin_treasure", "ocean"},
+            {"nova_structures:archaelogy/desert_ruin_ruins", "meow_archaeology:archaeology/nova_structures/desert_ruin_ruins", "desert"},
+            {"nova_structures:archaelogy/desert_ruin_inside_temple", "meow_archaeology:archaeology/nova_structures/desert_ruin_inside_temple", "desert"},
+            {"mes:archaeology/end_sand", "meow_archaeology:archaeology/mes/end_sand", "end"}};
+        for (String[] site : sites) {
+            var extra = ArchaeologyLoot.extraTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(site[0])));
+            test.assertTrue(extra != null && extra.identifier().toString().equals(site[1]), site[0] + " maps to " + extra);
+            var table = registries.getLootTable(extra);
+            test.assertTrue(table != LootTable.EMPTY, "missing " + site[1]);
+            var fragment = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(MeowArchaeology.id(site[2] + "_encrusted_fragment"));
+            test.assertTrue(fragment != Items.AIR, "no fragment " + site[2]);
+        }
+        test.assertTrue(ArchaeologyLoot.extraTable(ResourceKey.create(Registries.LOOT_TABLE,
+            Identifier.parse("nova_structures:chests/dungeon_1"))) == null, "chest tables are not dig sites");
+        test.assertTrue(!dev.meow.archaeology.site.OtherworldSites.isOtherworldly(ArchaeologyLoot.extraTable(ResourceKey.create(
+            Registries.LOOT_TABLE, Identifier.parse("mes:archaeology/end_sand")))), "End structure sand needs no netherite brush");
         test.succeed();
     }
 

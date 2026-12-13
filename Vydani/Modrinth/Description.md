@@ -61,6 +61,12 @@ All optional:
 - **JEI**: pages for cleaning fragments, assembling artifacts and the finds of every dig site with their chances; the table's arrows open them and JEI's "+" fills the table.
 - **Jade** and **WTHIT**: the table's cleaning progress and artifact, and which suspicious blocks need a netherite brush.
 - **Brushes from other mods** (tag `c:tools/brush`) work in the archaeologist's table.
+- **Xaero's Minimap** and **JourneyMap**: a dig site becomes a point on the map when you start brushing it (can be turned off).
+- **Dungeons and Taverns** and **Moog's End Structures**: fragments in their suspicious sand and gravel.
+- **Biomes O' Plenty**: desert pyramids and wells in its deserts, End dig sites in its End biomes.
+- **Advanced Netherite**: its netherite ingots make and repair the netherite brush.
+- **LambDynamicLights**: the Pilgrim's Lantern glows in your hand.
+- Tested with Controlify, Sodium, Iris and the common performance mods.
 
 **Minecraft Java 26.4 · Fabric · Requires Fabric API on client and server.** English and Czech included.
 
