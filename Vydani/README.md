@@ -1,5 +1,7 @@
 # Vydání Archaeology
 
+**0.4.1+26.4** (alpha) — s Fletchingem ukazuje JEI u ruin stezky i sponu toulce a její šanci. [JAR pro Fabric 26.4](meow-archaeology-0.4.1+26.4.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
+
 **0.4.0+26.4** (alpha) — volitelná podpora JEI (32.3 pro 26.4): stránky Čištění úlomků, Skládání artefaktů a Archeologické nálezy (všechna naleziště se šancí na blok), šipky v dílně otevírají JEI, tlačítko „+“ plní dílnu, info stránky štětců a netherových/endových bloků. Bez JEI se nic nemění. [JAR pro Fabric 26.4](meow-archaeology-0.4.0+26.4.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
 
 **0.3.2+26.4** (alpha) — převod na Minecraft 26.4 (Fabric API 0.169.3+26.4), obsah stejný jako 0.3.1. [JAR pro Fabric 26.4](meow-archaeology-0.3.2+26.4.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
@@ -14,7 +16,7 @@
 
 **0.1.0+26.3** (alpha) — první verze: čtyři štětce, vzácné vanilla poklady, zanesené úlomky, archeologický stůl a deset artefaktů se schopnostmi. Textury úlomků, kusů, artefaktů a stolu jsou zástupné. [JAR pro Fabric 26.3](meow-archaeology-0.1.0+26.3.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
 
-Ověřeno: build, 26 serverových gametestů a klientský test ve skutečném světě (0.3.1 i 0.3.2 na 26.4; 0.4.0 s JEI 32.3.0.7 včetně testu JEI stránek, šipky v dílně a tlačítka „+“); 0.3.0 build a 16 serverových gametestů, jednou i s nainstalovaným Fletchingem 1.12.0-preview.2 (spona padá v ~1,5 % / ~0,6 %). Ve hře zatím netestováno.
+Ověřeno: build, 26 serverových gametestů a klientský test ve skutečném světě (0.3.1 i 0.3.2 na 26.4; 0.4.0 s JEI 32.3.0.7 včetně testu JEI stránek, šipky v dílně a tlačítka „+“; 0.4.1 i se všemi pěti Meow mody a JEI z instance najednou); 0.3.0 build a 16 serverových gametestů, jednou i s nainstalovaným Fletchingem 1.12.0-preview.2 (spona padá v ~1,5 % / ~0,6 %). Ve hře zatím netestováno.
 
 ## Modrinth
 
@@ -29,6 +31,7 @@ Vydání 0.1.0 pro Minecraft 26.3 na Fabricu bylo 5. prosince 2026 nahráno pře
 - [Verze 0.3.1+26.3](https://modrinth.com/mod/meow-enhancements-archaeology/version/0.3.1+26.3) — id `OgkLkNPY`, Alpha, nahráno 5. 12. 2026. CDN soubor odpovídá místnímu SHA-256. [Stáhnout JAR](https://cdn.modrinth.com/data/mgFaWoDE/versions/OgkLkNPY/meow-archaeology-0.3.1%2B26.3.jar)
 - [Verze 0.3.2+26.4](https://modrinth.com/mod/meow-enhancements-archaeology/version/0.3.2+26.4) — id `J6jZyzKQ`, Alpha, Minecraft 26.4, nahráno 12. 12. 2026. CDN soubor odpovídá místnímu SHA-256. [Stáhnout JAR](https://cdn.modrinth.com/data/mgFaWoDE/versions/J6jZyzKQ/meow-archaeology-0.3.2%2B26.4.jar)
 - [Verze 0.4.0+26.4](https://modrinth.com/mod/meow-enhancements-archaeology/version/0.4.0+26.4) — id `VFshk4zo`, Alpha, JEI jako volitelná závislost, nahráno 13. 12. 2026. CDN soubor odpovídá místnímu SHA-256. [Stáhnout JAR](https://cdn.modrinth.com/data/mgFaWoDE/versions/VFshk4zo/meow-archaeology-0.4.0%2B26.4.jar)
+- [Verze 0.4.1+26.4](https://modrinth.com/mod/meow-enhancements-archaeology/version/0.4.1+26.4) — id `NfcoJ7Y7`, Alpha, nahráno 13. 12. 2026. CDN soubor odpovídá místnímu SHA-256. [Stáhnout JAR](https://cdn.modrinth.com/data/mgFaWoDE/versions/NfcoJ7Y7/meow-archaeology-0.4.1%2B26.4.jar)
 - Popis: [Modrinth/Description.md](Modrinth/Description.md), ikona: [Modrinth/icon.png](Modrinth/icon.png). Galerie: 9 obrázků (5. 12. 2026, výběr z [3. kola](../Navrhy/kolo3.html): v galerii styl „jako ve hře“, v popisu katalog), zdroje v [Modrinth/galerie](Modrinth/galerie), generátor `tools/art/gallery.py`. Obrázek záložky achievementů přibyl s 0.3.0.
 
 Poznámka k API: `client_side`/`server_side` v API v2 už nestačí. Prostředí se nastavuje u verze přes `PATCH /v3/version/{id}` s `{"environment":"client_and_server"}`, jinak odeslání ke schválení (`status: processing`) skončí chybou `select_environment`.

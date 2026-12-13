@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.meow.archaeology.BrushTier;
 import dev.meow.archaeology.MeowArchaeology;
+import dev.meow.archaeology.compat.FletchingCompat;
 import dev.meow.archaeology.site.OtherworldSites;
 import java.io.IOException;
 import java.io.Reader;
@@ -13,10 +14,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -66,15 +71,21 @@ public record SiteFinds(String key, ItemStack block, boolean otherworldly, boole
     }
 
     private static void add(List<SiteFinds> sites, String key, ItemLike block, boolean otherworldly) {
-        List<Find> finds = read("data/" + MeowArchaeology.MOD_ID + "/loot_table/archaeology/" + key + ".json");
+        // Finds other mods add at load time (see FletchingCompat), which the bundled JSON does not list.
+        Map<Item, Integer> extra = new LinkedHashMap<>();
+        Integer claspWeight = FletchingCompat.weights().get(ResourceKey.create(Registries.LOOT_TABLE, MeowArchaeology.id("archaeology/" + key)));
+        if (claspWeight != null && FabricLoader.getInstance().isModLoaded(FletchingCompat.MOD_ID)) {
+            BuiltInRegistries.ITEM.getOptional(FletchingCompat.CLASP).ifPresent(clasp -> extra.put(clasp, claspWeight));
+        }
+        List<Find> finds = read("data/" + MeowArchaeology.MOD_ID + "/loot_table/archaeology/" + key + ".json", extra);
         if (!finds.isEmpty()) sites.add(new SiteFinds(key, new ItemStack(block), otherworldly, !otherworldly, finds));
     }
 
-    private static List<Find> read(String path) {
+    private static List<Find> read(String path, Map<Item, Integer> extra) {
         Path file = FabricLoader.getInstance().getModContainer(MeowArchaeology.MOD_ID).flatMap(mod -> mod.findPath(path)).orElse(null);
         if (file == null) return List.of();
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-            return parse(JsonParser.parseReader(reader).getAsJsonObject());
+            return parse(JsonParser.parseReader(reader).getAsJsonObject(), extra);
         } catch (IOException | RuntimeException e) {
             MeowArchaeology.LOGGER.warn("JEI: could not read {}", path, e);
             return List.of();
@@ -82,12 +93,13 @@ public record SiteFinds(String key, ItemStack block, boolean otherworldly, boole
     }
 
     /** Single-roll pools of item and empty entries, which is all this mod's archaeology tables use. */
-    static List<Find> parse(JsonObject table) {
+    static List<Find> parse(JsonObject table, Map<Item, Integer> extra) {
         List<Find> finds = new ArrayList<>();
         for (JsonElement poolElement : table.getAsJsonArray("pools")) {
             JsonArray entries = poolElement.getAsJsonObject().getAsJsonArray("entries");
             int total = 0;
             for (JsonElement entry : entries) total += weight(entry.getAsJsonObject());
+            for (int weight : extra.values()) total += weight;
             if (total <= 0) continue;
             for (JsonElement element : entries) {
                 JsonObject entry = element.getAsJsonObject();
@@ -97,6 +109,8 @@ public record SiteFinds(String key, ItemStack block, boolean otherworldly, boole
                 int[] count = count(entry);
                 finds.add(new Find(new ItemStack(item, count[0]), count[0], count[1], 100.0 * weight(entry) / total));
             }
+            for (var find : extra.entrySet()) finds.add(new Find(new ItemStack(find.getKey()), 1, 1, 100.0 * find.getValue() / total));
+            extra = Map.of(); // one pool only
         }
         return finds;
     }

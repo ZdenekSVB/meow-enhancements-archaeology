@@ -78,6 +78,15 @@ public final class JeiClientTest implements FabricClientGameTest {
                     if (sites.stream().noneMatch(s -> s.finds().stream().anyMatch(f -> f.stack().is(fragment))))
                         throw new AssertionError("No dig site shows the " + site.name + " fragment");
                 }
+                if (FabricLoader.getInstance().isModLoaded("meow_fletching")) {
+                    for (String trail : List.of("trail_ruins_common", "trail_ruins_rare")) {
+                        SiteFinds site = sites.stream().filter(s -> s.key().equals(trail)).findFirst().orElseThrow();
+                        if (site.finds().stream().noneMatch(f -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.stack().getItem())
+                            .equals(dev.meow.archaeology.compat.FletchingCompat.CLASP)))
+                            throw new AssertionError(trail + " does not show the Fletching clasp");
+                    }
+                    MeowArchaeology.LOGGER.info("JEI: Fletching clasp shown at trail ruins");
+                }
                 MeowArchaeology.LOGGER.info("JEI: {} dig sites, {} finds in all", sites.size(),
                     sites.stream().mapToInt(s -> s.finds().size()).sum());
             });

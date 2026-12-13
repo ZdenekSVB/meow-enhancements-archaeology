@@ -5,3 +5,4 @@
 321e943a623267426024ca2be2c3a4a4ac4a8df617840ec3aa022e959806f328 *meow-archaeology-0.3.1+26.3.jar
 4278d2b985cbeb2b2e0ed4197ccfde328bbf28a19e1fcfbd159c481ca53a57c9 *meow-archaeology-0.3.2+26.4.jar
 c1bd4f1accfbcb4df4e2d0e49ef3ad2c05d45fee82b3722004f0c56374468618  meow-archaeology-0.4.0+26.4.jar
+d68b7c55084cd7eea4d8c117ea1d6e62784e0bc27db2daefac4912cc2209343b  meow-archaeology-0.4.1+26.4.jar

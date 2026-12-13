@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1+26.4 (alpha)
+
+- With Meow Enhancements: Fletching Table installed, the JEI finds page for trail ruins also shows the Ancient Quiver Clasp and its chance.
+
 ## 0.4.0+26.4 (alpha)
 
 - Just Enough Items support (optional, JEI 32.3 for 26.4). Three new pages:
