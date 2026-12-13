@@ -3,6 +3,7 @@ package dev.meow.archaeology.site;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.meow.archaeology.ArchaeologyConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -40,7 +41,11 @@ public record SuspiciousPatchFeature(Block target, Block suspicious, ResourceKey
 
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
-        int wanted = 1 + random.nextInt(count);
+        // The settings scale how many blocks a site gets; at 0 % no new sites appear.
+        int percent = ArchaeologyConfig.gameplay().otherworldSites;
+        int scaled = (1 + random.nextInt(count)) * percent;
+        int wanted = scaled / 100 + (random.nextInt(100) < scaled % 100 ? 1 : 0);
+        if (wanted == 0) return false;
         int placed = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int attempt = 0; attempt < tries && placed < wanted; attempt++) {

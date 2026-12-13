@@ -1,5 +1,7 @@
 # Vydání Archaeology
 
+**0.5.0+26.4** (alpha) — Jade a WTHIT (průběh čištění a artefakt u stolu, netheritový štětec u netherových a endových bloků), nastavení přes Cloth Config a Mod Menu (četnost nálezů, naleziště v Netheru a Endu, doba čištění, rychlý zlatý štětec, pravidlo netheritového štětce) a štětce z jiných modů v dílně (tag `c:tools/brush`). [JAR pro Fabric 26.4](meow-archaeology-0.5.0+26.4.jar) · [kontrolní součet](SHA256SUMS.txt) · [plán kompatibility](kompatibilita-plan.md) · [změny](../CHANGELOG.md)
+
 **0.4.1+26.4** (alpha) — s Fletchingem ukazuje JEI u ruin stezky i sponu toulce a její šanci. [JAR pro Fabric 26.4](meow-archaeology-0.4.1+26.4.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
 
 **0.4.0+26.4** (alpha) — volitelná podpora JEI (32.3 pro 26.4): stránky Čištění úlomků, Skládání artefaktů a Archeologické nálezy (všechna naleziště se šancí na blok), šipky v dílně otevírají JEI, tlačítko „+“ plní dílnu, info stránky štětců a netherových/endových bloků. Bez JEI se nic nemění. [JAR pro Fabric 26.4](meow-archaeology-0.4.0+26.4.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
@@ -16,7 +18,7 @@
 
 **0.1.0+26.3** (alpha) — první verze: čtyři štětce, vzácné vanilla poklady, zanesené úlomky, archeologický stůl a deset artefaktů se schopnostmi. Textury úlomků, kusů, artefaktů a stolu jsou zástupné. [JAR pro Fabric 26.3](meow-archaeology-0.1.0+26.3.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
 
-Ověřeno: build, 26 serverových gametestů a klientský test ve skutečném světě (0.3.1 i 0.3.2 na 26.4; 0.4.0 s JEI 32.3.0.7 včetně testu JEI stránek, šipky v dílně a tlačítka „+“; 0.4.1 i se všemi pěti Meow mody a JEI z instance najednou); 0.3.0 build a 16 serverových gametestů, jednou i s nainstalovaným Fletchingem 1.12.0-preview.2 (spona padá v ~1,5 % / ~0,6 %). Ve hře zatím netestováno.
+Ověřeno: 0.5.0 build, 33 serverových gametestů a klientský test s JEI, Jade, WTHIT a Mod Menu (obrazovka nastavení, popisky stolu a podezřelého endového kamene); dřívější verze build, 26 serverových gametestů a klientský test ve skutečném světě (0.3.1 i 0.3.2 na 26.4; 0.4.0 s JEI 32.3.0.7 včetně testu JEI stránek, šipky v dílně a tlačítka „+“; 0.4.1 i se všemi pěti Meow mody a JEI z instance najednou); 0.3.0 build a 16 serverových gametestů, jednou i s nainstalovaným Fletchingem 1.12.0-preview.2 (spona padá v ~1,5 % / ~0,6 %). Ve hře zatím netestováno.
 
 ## Modrinth
 

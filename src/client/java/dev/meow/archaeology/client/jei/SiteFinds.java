@@ -4,6 +4,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.meow.archaeology.ArchaeologyConfig;
+import dev.meow.archaeology.ArchaeologyLoot;
+import dev.meow.archaeology.ArchaeologyTags;
 import dev.meow.archaeology.BrushTier;
 import dev.meow.archaeology.MeowArchaeology;
 import dev.meow.archaeology.compat.FletchingCompat;
@@ -22,6 +25,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -57,12 +61,20 @@ public record SiteFinds(String key, ItemStack block, boolean otherworldly, boole
         return sites;
     }
 
-    /** Brushes that uncover this site, in the order players get them. */
+    /** Brushes that uncover this site: every brush, or for Nether and End sites the otherworldly ones (unless turned off). */
     public List<ItemStack> brushes() {
-        if (otherworldly) return List.of(new ItemStack(MeowArchaeology.BRUSHES.get(BrushTier.NETHERITE)));
+        return brushes(otherworldly && ArchaeologyConfig.gameplay().otherworldlyBrush ? ArchaeologyTags.OTHERWORLDLY_BRUSHES : ArchaeologyTags.BRUSHES);
+    }
+
+    /** The brushes in a tag (brushes of other mods through {@code c:tools/brush} too), this mod's own if the tag is not loaded. */
+    static List<ItemStack> brushes(TagKey<Item> tag) {
         List<ItemStack> brushes = new ArrayList<>();
-        brushes.add(new ItemStack(Items.BRUSH));
-        MeowArchaeology.BRUSHES.values().forEach(brush -> brushes.add(new ItemStack(brush)));
+        BuiltInRegistries.ITEM.getTagOrEmpty(tag).forEach(holder -> brushes.add(new ItemStack(holder)));
+        if (!brushes.isEmpty()) return brushes;
+        if (tag == ArchaeologyTags.BRUSHES) brushes.add(new ItemStack(Items.BRUSH));
+        for (BrushTier tier : BrushTier.values()) {
+            if (tag == ArchaeologyTags.BRUSHES || tier.otherworldly) brushes.add(new ItemStack(MeowArchaeology.BRUSHES.get(tier)));
+        }
         return brushes;
     }
 
@@ -78,7 +90,15 @@ public record SiteFinds(String key, ItemStack block, boolean otherworldly, boole
             BuiltInRegistries.ITEM.getOptional(FletchingCompat.CLASP).ifPresent(clasp -> extra.put(clasp, claspWeight));
         }
         List<Find> finds = read("data/" + MeowArchaeology.MOD_ID + "/loot_table/archaeology/" + key + ".json", extra);
-        if (!finds.isEmpty()) sites.add(new SiteFinds(key, new ItemStack(block), otherworldly, !otherworldly, finds));
+        if (finds.isEmpty()) return;
+        // At vanilla sites the settings change how often this mod's table rolls; the share of each find stays the same.
+        int percent = ArchaeologyConfig.gameplay().findsChance;
+        double single = finds.stream().mapToDouble(Find::chance).sum() / 100;
+        if (!otherworldly && percent != 100 && single > 0) {
+            double factor = ArchaeologyLoot.chanceWithSettings(single, percent) / single;
+            finds = finds.stream().map(f -> new Find(f.stack(), f.min(), f.max(), f.chance() * factor)).toList();
+        }
+        sites.add(new SiteFinds(key, new ItemStack(block), otherworldly, !otherworldly, finds));
     }
 
     private static List<Find> read(String path, Map<Item, Integer> extra) {

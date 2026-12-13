@@ -37,13 +37,18 @@ public class ArchaeologyBrushItem extends BrushItem {
     }
 
     public static int strokeInterval(ItemStack brush) {
-        return brush.getItem() instanceof ArchaeologyBrushItem item ? item.tier.strokeInterval : BrushTier.VANILLA_STROKE_INTERVAL;
+        return brush.getItem() instanceof ArchaeologyBrushItem item ? strokeInterval(item.tier) : BrushTier.VANILLA_STROKE_INTERVAL;
+    }
+
+    /** The tier's interval, or the vanilla one while fast brushes are turned off in the settings. */
+    public static int strokeInterval(BrushTier tier) {
+        return ArchaeologyConfig.gameplay().fastBrushes ? tier.strokeInterval : BrushTier.VANILLA_STROKE_INTERVAL;
     }
 
     @Override
     public void onUseTick(Level level, LivingEntity user, ItemStack stack, int ticksRemaining) {
         super.onUseTick(level, user, stack, ticksRemaining);
-        int interval = tier.strokeInterval;
+        int interval = strokeInterval(tier);
         if (interval >= BrushTier.VANILLA_STROKE_INTERVAL || ticksRemaining < 0 || !(user instanceof Player player)) return;
         if (!player.isUsingItem()) return;
         int elapsed = getUseDuration(stack, user) - ticksRemaining + 1;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0+26.4 (alpha)
+
+- Jade and WTHIT (optional): looking at the archaeologist's table shows how far the cleaning is and the artifact being put together (or that it is ready). Suspicious blocks of the Nether and the End say that only a netherite brush uncovers them.
+- Settings (Cloth Config is included): open them from Mod Menu or with the "Archaeology…" button in Options. You can change how often the new finds turn up at vanilla dig sites, how many Nether and End dig sites new land gets, how long the table cleans a fragment, and turn off the fast golden brush or the netherite brush rule. On a server, the server's settings apply.
+- Brushes from other mods work in the archaeologist's table (common tag c:tools/brush), and this mod's brushes are in that tag too.
+
 ## 0.4.1+26.4 (alpha)
 
 - With Meow Enhancements: Fletching Table installed, the JEI finds page for trail ruins also shows the Ancient Quiver Clasp and its chance.

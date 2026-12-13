@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "meow_archaeology:golden_brush",
+    "meow_archaeology:diamond_brush",
+    "meow_archaeology:emerald_brush",
+    "meow_archaeology:netherite_brush"
+  ]
+}

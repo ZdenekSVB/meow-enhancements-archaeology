@@ -5,6 +5,9 @@ import java.util.Map;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
@@ -53,6 +56,10 @@ public final class MeowArchaeology implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ArchaeologyConfig.load();
+        PayloadTypeRegistry.clientboundPlay().register(ArchaeologyConfig.Sync.TYPE, ArchaeologyConfig.Sync.CODEC);
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+            ServerPlayNetworking.send(handler.player, new ArchaeologyConfig.Sync(ArchaeologyConfig.local().gameplay)));
         ArchaeologyContent.initialize();
         dev.meow.archaeology.site.OtherworldSites.initialize();
         dev.meow.archaeology.compat.FletchingCompat.initialize();

@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -39,7 +40,26 @@ public final class ArchaeologyLoot {
         if (key == null) return new ObjectArrayList<>();
         LootTable table = level.getServer().reloadableRegistries().getLootTable(key);
         if (table == LootTable.EMPTY) return new ObjectArrayList<>();
-        // Keep seeded blocks deterministic, but do not reuse the exact seed of the original roll.
-        return table.getRandomItems(params, seed == 0L ? 0L : seed * 31L + 0x4D454F57L);
+        int attempts = attempts(ArchaeologyConfig.gameplay().findsChance, seed == 0L ? level.getRandom() : RandomSource.create(seed ^ 0x4D454F57L));
+        for (int i = 0; i < attempts; i++) {
+            // Keep seeded blocks deterministic, but do not reuse the exact seed of the original roll.
+            var finds = table.getRandomItems(params, seed == 0L ? 0L : seed * 31L + 0x4D454F57L + i * 0x9E3779B97F4A7C15L);
+            if (!finds.isEmpty()) return finds;
+        }
+        return new ObjectArrayList<>();
+    }
+
+    /**
+     * How many times this mod's table rolls for one block: 100 % is one roll (the tables are balanced for it),
+     * 250 % is two rolls and a third one half the time, 0 % none. The first roll that finds something wins.
+     */
+    public static int attempts(int percent, RandomSource random) {
+        return percent / 100 + (random.nextInt(100) < percent % 100 ? 1 : 0);
+    }
+
+    /** The chance that this mod's table finds something for one block, given its chance for a single roll. */
+    public static double chanceWithSettings(double singleRoll, int percent) {
+        double miss = Math.pow(1 - singleRoll, percent / 100) * (1 - (percent % 100) / 100.0 * singleRoll);
+        return 1 - miss;
     }
 }

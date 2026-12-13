@@ -49,10 +49,19 @@ Artifacts are animated: the lantern flickers, the heart beats, the eye looks aro
 
 A **Relic Collection** tab: one branch per dig site (fragment, weak artifact, strong artifact) and the **Curator** challenge for all ten artifacts.
 
+## Settings
+
+Open them from **Mod Menu** or with the **Archaeology…** button in Options (Cloth Config is included, nothing else to install): how often the new finds turn up, how many Nether and End dig sites new land gets, how long the table cleans a fragment, the fast golden brush and the netherite brush rule. On a server, the server's settings apply.
+
 ## Compatibility
 
 Everything is under the mod's own namespace. It does not need any other Meow Enhancements mod and plays well with them in the same instance. With **Fletching Table** installed, its Ancient Quiver Clasp can also be dug up at trail ruins.
 
-**Minecraft Java 26.3 · Fabric · Requires Fabric API on client and server.** English and Czech included.
+All optional:
+- **JEI**: pages for cleaning fragments, assembling artifacts and the finds of every dig site with their chances; the table's arrows open them and JEI's "+" fills the table.
+- **Jade** and **WTHIT**: the table's cleaning progress and artifact, and which suspicious blocks need a netherite brush.
+- **Brushes from other mods** (tag `c:tools/brush`) work in the archaeologist's table.
+
+**Minecraft Java 26.4 · Fabric · Requires Fabric API on client and server.** English and Czech included.
 
 The creator designed the mechanics and chose the direction of the mod. Generative AI produced most of the code, the textures and the text, including this page.

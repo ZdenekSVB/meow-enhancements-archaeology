@@ -16,6 +16,13 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 - **Mixiny šetrně**: raději `@Inject`/`@ModifyReturnValue` než `@Overwrite`/`@Redirect`, aby se nepraly s jinými mody (ani cizími).
 - **Data bloků a předmětů** přes Fabric Data Attachment API / data komponenty, ne přes vlastní NBT hacky — přežijí odinstalaci modu bez rozbití světa.
 
+## Kompatibilita s cizími mody
+
+Plán a stav jsou ve `Vydani/kompatibilita-plan.md`, pravidla ve Standardu 3.7.
+- JEI je v `client/jei`, Jade a WTHIT v `compat/` (serverová data a řádky) a `client/compat/JadeClientPlugin`.
+- Výjimka ze Standardu 3.7: obsah archeologického stolu klient nezná. Posílá ho server, ale jen přes vlastní žádost Jade nebo WTHIT, nic dalšího se po síti neposílá.
+- Dílna a další místa, kde se štětec přijímá, ho poznávají podle tagu `meow_archaeology:brushes`, ne podle třídy. Tag obsahuje i `#c:tools/brush`.
+
 ## Archeologické loot tabulky
 
 - Vanilla tabulky `minecraft:archaeology/*` se **nepřepisují**. Mod má vlastní tabulky `data/meow_archaeology/loot_table/archaeology/<stejná cesta>.json`; mixin (`BrushableBlockEntityMixin`, `@WrapOperation` na `getRandomItems`) je hodí hned po vanilla tabulce se stejnými parametry (štěstí, štětec). Když dají předmět, nahradí vanilla nález; jinak (položka `minecraft:empty`) zůstane původní. Přídavky jiných modů a datapacků do vanilla tabulek tak zůstanou.

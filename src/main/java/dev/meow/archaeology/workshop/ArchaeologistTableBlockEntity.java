@@ -1,6 +1,8 @@
 package dev.meow.archaeology.workshop;
 
 import dev.meow.archaeology.ArchaeologyBrushItem;
+import dev.meow.archaeology.ArchaeologyConfig;
+import dev.meow.archaeology.BrushTier;
 import dev.meow.archaeology.ArchaeologyContent;
 import dev.meow.archaeology.ArchaeologyTags;
 import dev.meow.archaeology.artifact.Artifact;
@@ -34,12 +36,10 @@ public class ArchaeologistTableBlockEntity extends BaseContainerBlockEntity {
     public static final int GRID = 2;
     public static final int GRID_SIZE = 9;
     public static final int SIZE = GRID + GRID_SIZE;
-    /** Vanilla brush: two seconds per fragment; faster brushes clean faster. */
-    private static final int BASE_CLEANING_TICKS = 40;
 
     private NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
     private int progress;
-    private int total = BASE_CLEANING_TICKS;
+    private int total = cleaningTime(ItemStack.EMPTY);
     final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
@@ -62,8 +62,9 @@ public class ArchaeologistTableBlockEntity extends BaseContainerBlockEntity {
         super(ArchaeologyContent.TABLE_ENTITY, pos, state);
     }
 
+    /** Plain brush: two seconds per fragment by default (see the settings); faster brushes clean faster. */
     public static int cleaningTime(ItemStack brush) {
-        return BASE_CLEANING_TICKS * ArchaeologyBrushItem.strokeInterval(brush) / 10;
+        return ArchaeologyConfig.gameplay().cleaningSeconds * 20 * ArchaeologyBrushItem.strokeInterval(brush) / BrushTier.VANILLA_STROKE_INTERVAL;
     }
 
     void serverTick(ServerLevel level) {
@@ -92,7 +93,17 @@ public class ArchaeologistTableBlockEntity extends BaseContainerBlockEntity {
         setChanged();
     }
 
-    private int firstFreeGridSlot() {
+    /** Ticks cleaned on the current fragment, for the Jade and WTHIT tooltip. */
+    public int progress() {
+        return progress;
+    }
+
+    /** Ticks the current fragment needs. */
+    public int total() {
+        return total;
+    }
+
+    public int firstFreeGridSlot() {
         for (int i = GRID; i < SIZE; i++) {
             if (items.get(i).isEmpty()) return i;
         }

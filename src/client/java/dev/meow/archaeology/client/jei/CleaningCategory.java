@@ -1,6 +1,7 @@
 package dev.meow.archaeology.client.jei;
 
 import dev.meow.archaeology.ArchaeologyContent;
+import dev.meow.archaeology.ArchaeologyTags;
 import dev.meow.archaeology.BrushTier;
 import dev.meow.archaeology.MeowArchaeology;
 import dev.meow.archaeology.artifact.Artifact;
@@ -34,10 +35,7 @@ final class CleaningCategory extends AbstractRecipeCategory<ArtifactSite> {
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ArtifactSite site, IFocusGroup focuses) {
         builder.addInputSlot(1, 1).setStandardSlotBackground().add(ArchaeologyContent.FRAGMENTS.get(site));
-        List<ItemStack> brushes = new ArrayList<>();
-        brushes.add(new ItemStack(Items.BRUSH));
-        MeowArchaeology.BRUSHES.values().forEach(brush -> brushes.add(new ItemStack(brush)));
-        builder.addInputSlot(1, 23).setStandardSlotBackground().addItemStacks(brushes);
+        builder.addInputSlot(1, 23).setStandardSlotBackground().addItemStacks(SiteFinds.brushes(ArchaeologyTags.BRUSHES));
         List<Artifact> pieces = Artifact.from(site);
         String chance = String.format(Locale.ROOT, "%.0f", 100.0 / pieces.size());
         for (int i = 0; i < pieces.size(); i++) {

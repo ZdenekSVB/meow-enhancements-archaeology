@@ -5,15 +5,20 @@
   "name": "Meow Archaeology Game Tests",
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "dev.meow.archaeology.TestContent"
+    ],
     "fabric-gametest": [
       "dev.meow.archaeology.ArchaeologyGameTest",
       "dev.meow.archaeology.ArtifactGameTest",
       "dev.meow.archaeology.OtherworldSitesGameTest",
-      "dev.meow.archaeology.GameplayGameTest"
+      "dev.meow.archaeology.GameplayGameTest",
+      "dev.meow.archaeology.CompatGameTest"
     ],
     "fabric-client-gametest": [
       "dev.meow.archaeology.ArchaeologyClientTest",
-      "dev.meow.archaeology.JeiClientTest"
+      "dev.meow.archaeology.JeiClientTest",
+      "dev.meow.archaeology.CompatClientTest"
     ]
   },
   "mixins": [

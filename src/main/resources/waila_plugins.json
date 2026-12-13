@@ -1,0 +1,10 @@
+{
+  "meow_archaeology:blocks": {
+    "entrypoints": {
+      "common": "dev.meow.archaeology.compat.WthitPlugin",
+      "client": "dev.meow.archaeology.compat.WthitPlugin"
+    },
+    "side": "*",
+    "required": []
+  }
+}

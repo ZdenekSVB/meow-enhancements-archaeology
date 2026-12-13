@@ -3,7 +3,7 @@ plugins {
 }
 
 // Verze MC / loaderu / Fabric API drž stejné jako ostatní Meow mody (viz AGENTS.md).
-version = '0.4.1+26.4'
+version = '0.5.0+26.4'
 group = 'dev.meow.archaeology'
 
 loom {
@@ -30,6 +30,9 @@ def jeiVersion = '32.3.0.7'
 repositories {
     // JEI API (compile only) and JEI itself for the dev and test runs; the mod never requires JEI.
     maven { url = 'https://maven.blamejared.com/' }
+    // Cloth Config (shipped inside the mod) and Mod Menu (compile only).
+    maven { url = 'https://maven.shedaniel.me/' ; content { includeGroup 'me.shedaniel.cloth'; includeGroup 'me.shedaniel' } }
+    maven { url = 'https://maven.terraformersmc.com/releases/' ; content { includeGroup 'com.terraformersmc' } }
     exclusiveContent {
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
@@ -47,6 +50,22 @@ dependencies {
     // Modrinth version ids: version numbers alone can match a build for another Minecraft version.
     localRuntime 'maven.modrinth:jei:iIwfHQAo'      // 32.3.0.7 for 26.4
     localRuntime 'maven.modrinth:mezzconfig:2jLYB6UC' // 0.7.3 for 26.4
+
+    // Settings: Cloth Config ships inside the mod, Mod Menu only opens the screen when installed.
+    implementation('me.shedaniel.cloth:cloth-config-fabric:26.4.162') { exclude group: 'net.fabricmc.fabric-api' }
+    include 'me.shedaniel.cloth:cloth-config-fabric:26.4.162'
+    compileOnly 'com.terraformersmc:modmenu:22.0.0-rc.1'
+    // Jade and WTHIT: compiled against, never shipped; each finds the plugin through its own entry point.
+    compileOnly 'maven.modrinth:jade:26.4.1+fabric'
+    compileOnly 'maven.modrinth:wthit:fabric-22.1.0'
+    clientCompileOnly 'maven.modrinth:jade:26.4.1+fabric'
+    gametestCompileOnly 'maven.modrinth:jade:26.4.1+fabric'
+    gametestCompileOnly 'maven.modrinth:wthit:fabric-22.1.0'
+    // The client test runs with Jade, WTHIT (needs Bad Packets) and Mod Menu, as players have them together.
+    gametestRuntimeOnly 'maven.modrinth:jade:26.4.1+fabric'
+    gametestRuntimeOnly 'maven.modrinth:wthit:fabric-22.1.0'
+    gametestRuntimeOnly 'maven.modrinth:badpackets:fabric-0.13.0'
+    gametestRuntimeOnly 'com.terraformersmc:modmenu:22.0.0-rc.1'
 }
 
 java {

@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.meow.archaeology.ArchaeologyBrushItem;
+import dev.meow.archaeology.ArchaeologyConfig;
 import dev.meow.archaeology.ArchaeologyLoot;
 import dev.meow.archaeology.ArchaeologyTags;
 import dev.meow.archaeology.site.OtherworldSites;
@@ -36,6 +37,7 @@ abstract class BrushableBlockEntityMixin {
     @Inject(method = "brush", at = @At("HEAD"), cancellable = true)
     private void meow_archaeology$requireOtherworldlyBrush(long gameTime, ServerLevel level, LivingEntity user, Direction direction,
                                                           ItemStack brush, CallbackInfoReturnable<Boolean> cir) {
+        if (!ArchaeologyConfig.gameplay().otherworldlyBrush) return;
         if (!((BlockEntity) (Object) this).getBlockState().is(ArchaeologyTags.NEEDS_OTHERWORLDLY_BRUSH)
             && !OtherworldSites.isOtherworldly(lootTable)) return;
         if (brush.is(ArchaeologyTags.OTHERWORLDLY_BRUSHES)) return;

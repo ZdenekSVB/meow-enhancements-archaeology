@@ -17,5 +17,6 @@ public final class MeowArchaeologyClient implements ClientModInitializer {
         MenuScreens.ScreenConstructor<?, ?> screen = (MenuScreens.ScreenConstructor<dev.meow.archaeology.workshop.ArchaeologistTableMenu, ArchaeologistTableScreen>) ArchaeologistTableScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, ResourceKey.create(ClientRegistries.MENU_SCREEN,
             Objects.requireNonNull(BuiltInRegistries.MENU.getKey(ArchaeologyContent.TABLE_MENU))), screen);
+        ArchaeologySettings.initialize();
     }
 }
