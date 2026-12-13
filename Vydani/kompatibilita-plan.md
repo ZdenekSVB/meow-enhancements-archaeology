@@ -41,7 +41,7 @@ Stav k 13. 12. 2026. Pravidla pro celou sérii (výběr `SERIE S1-A … S7-B`) j
     - Dá se vypnout v nastavení (Tento počítač).
     - Xaero nemá veřejné API, používají se jeho vnitřní třídy. Při chybě se bod jen nepřidá.
   - **P8 Controlify:** dílna je běžná obrazovka se sloty, Controlify ji ovládá sám. Vlastní kód není potřeba.
-  - **P10 optimalizace:** poutnická lucerna svítí v ruce s LambDynamicLights. Klientský test běží se všemi mody z výběru: Sodium, Iris, Sodium Extra, Entity Culling, ImmediatelyFast, FerriteCore, Lithium, MoreCulling, C2ME a Particle Core. ModernFix pro 26.4 nevyšel.
+  - **P10 optimalizace:** poutnická lucerna svítí v ruce s LambDynamicLights. Klientský test běží se všemi mody z výběru: Sodium, Iris, Sodium Extra, Entity Culling, ImmediatelyFast, FerriteCore, Lithium, MoreCulling, C2ME, ModernFix a Particle Core.
   - Řádek Jade/WTHIT o netheritovém štětci teď posílá server. Písek Moog's End v Endu ho proto nedostane omylem.
 
 ## Možná později
@@ -55,6 +55,5 @@ Mody, které pro 26.4 Fabric zatím nevyšly (ověřeno 13. 12. 2026). Dopředu 
 | Accessories (Trinkets) | Artefakt jako amulet na krk. Patří do společného rozpisu slotů série (S5-A), aby se mody nepraly o místa. |
 | Patchouli | Příručka archeologa, jen pokud nestačí JEI a info stránky. |
 | YUNG's Better Desert Temples / Better Jungle Temples | Úlomky do jejich podezřelého písku, stejně jako u Dungeons and Taverns. |
-| ModernFix | Jen do klientského testu (P10), až vyjde pro 26.4. |
 | Naleziště Dungeons and Taverns v JEI | Stránka Archeologické nálezy zatím ukazuje jen vanilla naleziště a Nether a End. |
 | Just Enough Resources, EMI Loot | Nálezy nalezišť v seznamu receptů (u JEI to už dělá vlastní stránka Archeologické nálezy). |

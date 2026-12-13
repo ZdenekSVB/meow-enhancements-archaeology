@@ -27,7 +27,7 @@
 
 **0.1.0+26.3** (alpha) — první verze: čtyři štětce, vzácné vanilla poklady, zanesené úlomky, archeologický stůl a deset artefaktů se schopnostmi. Textury úlomků, kusů, artefaktů a stolu jsou zástupné. [JAR pro Fabric 26.3](meow-archaeology-0.1.0+26.3.jar) · [kontrolní součet](SHA256SUMS.txt) · [změny](../CHANGELOG.md)
 
-Ověřeno: 0.6.0 build a 38 serverových gametestů s D&T, Moog's, BOP, Ecologics, Advanced Netherite, Lithium, FerriteCore a C2ME. Klientský test běžel se všemi mody z výběru (168 modů včetně knihoven a modulů Fabric API) a ověřil:
+Ověřeno: 0.6.0 build a 38 serverových gametestů s D&T, Moog's, BOP, Ecologics, Advanced Netherite, Lithium, FerriteCore, C2ME a ModernFix. Klientský test běžel se všemi mody z výběru (169 modů včetně knihoven a modulů Fabric API) a ověřil:
 - bod na minimapě Xaero a v JourneyMap po ometení pyramidového písku (dva bloky = jeden bod);
 - světlo 15 u lucerny v LambDynamicLights;
 - otevření dílny s Controlify, Sodium a Iris.

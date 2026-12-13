@@ -35,7 +35,7 @@ public final class CompatClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         for (String mod : new String[] {"jade", "wthit", "modmenu", "cloth-config", "controlify", "xaerominimap", "xaeroworldmap",
             "journeymap", "sodium", "iris", "lambdynlights", "entityculling", "immediatelyfast", "ferritecore", "lithium",
-            "moreculling", "c2me", "sodium-extra", "particle_core", "biomesoplenty", "mr_dungeons_andtaverns", "advancednetherite"}) {
+            "moreculling", "c2me", "modernfix", "sodium-extra", "particle_core", "biomesoplenty", "mr_dungeons_andtaverns", "advancednetherite"}) {
             if (!FabricLoader.getInstance().isModLoaded(mod)) throw new AssertionError(mod + " is not loaded");
         }
         context.setScreen(() -> ArchaeologyConfigScreen.create(null));
