@@ -20,7 +20,7 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 
 Plán a stav jsou ve `Vydani/kompatibilita-plan.md`, pravidla ve Standardu 3.7.
 - JEI je v `client/jei`, Jade a WTHIT v `compat/` (serverová data a řádky) a `client/compat/JadeClientPlugin`.
-- Výjimka ze Standardu 3.7: obsah archeologického stolu klient nezná. Posílá ho server, ale jen přes vlastní žádost Jade nebo WTHIT, nic dalšího se po síti neposílá.
+- Obsah archeologického stolu klient nezná, proto ho posílá server přes data provider Jade nebo WTHIT (Standard 3.7, odkud berou Jade a WTHIT data).
 - Dílna a další místa, kde se štětec přijímá, ho poznávají podle tagu `meow_archaeology:brushes`, ne podle třídy. Tag obsahuje i `#c:tools/brush`.
 
 ## Archeologické loot tabulky
